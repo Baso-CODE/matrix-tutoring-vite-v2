@@ -1,7 +1,6 @@
-import React from "react";
-import "./MatrixFooter.css";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
+import "./MatrixFooter.css";
 
 const MatrixFooter = () => {
   const contactData = useAppSelector(selectContactCsData);
@@ -34,7 +33,7 @@ Hi ${name} https://lesprivat.bimbelmatrix.com/, Saya tertarik *Promo Seru, Disko
 `.trim();
 
     return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(
-      message
+      message,
     )}`;
   };
 
@@ -64,8 +63,8 @@ Hi ${name} https://lesprivat.bimbelmatrix.com/, Saya tertarik *Promo Seru, Disko
             </p>
             <div className="section-title-footer-matrix">Office:</div>
             <p className="address-footer-matrix">
-              Pesona Khayangan Blok CP No. 4, Depok, Jawa Barat (Lingkungan
-              Pendidikan UI)
+              Jl. Akses UI No.165, Tugu, Kec. Cimanggis, Kota Depok, Jawa Barat
+              16421
             </p>
             <div className="section-subtitle-footer-matrix">
               Telepon Kantor:
