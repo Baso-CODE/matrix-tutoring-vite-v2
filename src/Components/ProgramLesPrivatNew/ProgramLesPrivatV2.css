@@ -283,7 +283,7 @@
 
   .card-v2:last-child {
     grid-column: 1 / -1;
-    width: min(100%, 520px);
+    /* width: min(100%, 520px); */
     justify-self: center;
   }
 }
@@ -310,7 +310,7 @@
   .card-v2,
   .card-v2:last-child {
     grid-column: auto;
-    width: 100%;
+    /* width: 100%; */
     max-width: none;
   }
 
