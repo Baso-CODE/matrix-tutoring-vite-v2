@@ -152,14 +152,14 @@ const LesPrivateSBMPTNKecamatan = () => {
   // Canonical URL untuk halaman kecamatan
   const canonicalUrl = `${baseUrl}/bimbingan-snbt-utbk-terbaik/kecamatan/${kecamatanSlug}`;
 
-  const pageTitle = `🏆Les Privat ${programName} Terbaik di Kecamatan ${nameCountry} | Bimbel SNBT & UTBK 2026 Matrix Tutoring`;
-  const descriptionContent = `Temukan les privat ${programName} terbaik di Kecamatan ${nameCountry} bersama Matrix Tutoring. Program intensif dengan tutor berpengalaman, latihan soal terarah, dan strategi sukses menghadapi SNBT UTBK 2026 menuju PTN impian Anda.`;
+  const pageTitle = `🏆Les Privat ${programName} Terbaik di Kecamatan ${nameCountry} | Bimbel SNBT & UTBK 2027 Matrix Tutoring`;
+  const descriptionContent = `Temukan les privat ${programName} terbaik di Kecamatan ${nameCountry} bersama Matrix Tutoring. Program intensif dengan tutor berpengalaman, latihan soal terarah, dan strategi sukses menghadapi SNBT UTBK 2027 menuju PTN impian Anda.`;
 
   const ogTitle = `🏆 Les Privat ${programName} di Kecamatan ${nameCountry} | Matrix Tutoring`;
-  const ogDescription = `Belajar lebih fokus bersama tutor ahli Matrix Tutoring di Kecamatan ${nameCountry}. Persiapkan diri untuk SNBT UTBK 2026 dan raih PTN impian dengan bimbingan intensif dan metode terstruktur.`;
+  const ogDescription = `Belajar lebih fokus bersama tutor ahli Matrix Tutoring di Kecamatan ${nameCountry}. Persiapkan diri untuk SNBT UTBK 2027 dan raih PTN impian dengan bimbingan intensif dan metode terstruktur.`;
 
   const twitterTitle = `🏆 Les Privat ${programName} di Kecamatan ${nameCountry} | Matrix Tutoring`;
-  const twitterDescription = `Program les privat ${programName} terbaik di Kecamatan ${nameCountry}. Bimbingan intensif dan strategi jitu untuk sukses SNBT UTBK 2026 bersama Matrix Tutoring.`;
+  const twitterDescription = `Program les privat ${programName} terbaik di Kecamatan ${nameCountry}. Bimbingan intensif dan strategi jitu untuk sukses SNBT UTBK 2027 bersama Matrix Tutoring.`;
 
   const ogImage =
     "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp";
@@ -278,7 +278,7 @@ const LesPrivateSBMPTNKecamatan = () => {
               { 
                 "@type": "EducationalOrganization",
                 "name": "Matrix Tutoring",
-                "description": "Bimbel dan Les Privat SNBT UTBK 2026 di Kecamatan ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
+                "description": "Bimbel dan Les Privat SNBT UTBK 2027 di Kecamatan ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
                 "url": "https://lesprivat.bimbelmatrix.com/bimbingan-snbt-utbk-terbaik/kecamatan/${nameCountry}",
                 "areaServed": "Kecamatan ${nameCountry}",
                 "sameAs": [

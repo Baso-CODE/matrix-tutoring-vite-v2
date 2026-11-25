@@ -152,15 +152,15 @@ const LesPrivateSBMPTNKkota = () => {
 
   const canonicalUrl = `${baseUrl}/bimbingan-snbt-utbk-terbaik/kota/${kotaSlug}`;
 
-  const pageTitle = `🔥 Bimbel & Les Privat SNBT UTBK 2026 di Kota ${nameCountry} | Matrix Tutoring - Siap Masuk PTN Favorit!`;
-  const descriptionContent = `Persiapkan diri menghadapi UTBK SNBT 2026 bersama Matrix Tutoring di Kota ${nameCountry}! 
+  const pageTitle = `🔥 Bimbel & Les Privat SNBT UTBK 2027 di Kota ${nameCountry} | Matrix Tutoring - Siap Masuk PTN Favorit!`;
+  const descriptionContent = `Persiapkan diri menghadapi UTBK SNBT 2027 bersama Matrix Tutoring di Kota ${nameCountry}! 
 Belajar lebih fokus dengan tutor berpengalaman, materi intensif, tryout rutin, dan strategi jitu agar lolos ke PTN impian Anda.`;
 
-  const ogTitle = `🔥 Bimbel & Les Privat SNBT UTBK 2026 di Kota ${nameCountry} | Matrix Tutoring - Siap Masuk PTN Favorit!`;
-  const ogDescription = `Raih hasil maksimal di UTBK SNBT 2026! Matrix Tutoring Kota ${nameCountry} hadir dengan bimbingan privat intensif, pengajar ahli, dan strategi efektif agar Anda tembus PTN favorit.`;
+  const ogTitle = `🔥 Bimbel & Les Privat SNBT UTBK 2027 di Kota ${nameCountry} | Matrix Tutoring - Siap Masuk PTN Favorit!`;
+  const ogDescription = `Raih hasil maksimal di UTBK SNBT 2027! Matrix Tutoring Kota ${nameCountry} hadir dengan bimbingan privat intensif, pengajar ahli, dan strategi efektif agar Anda tembus PTN favorit.`;
 
-  const twitterTitle = `🔥 Les Privat & Bimbel SNBT UTBK 2026 di Kota ${nameCountry} | Matrix Tutoring`;
-  const twitterDescription = `Siapkan diri untuk UTBK SNBT 2026 di Kota ${nameCountry} dengan Matrix Tutoring! 
+  const twitterTitle = `🔥 Les Privat & Bimbel SNBT UTBK 2027 di Kota ${nameCountry} | Matrix Tutoring`;
+  const twitterDescription = `Siapkan diri untuk UTBK SNBT 2027 di Kota ${nameCountry} dengan Matrix Tutoring! 
 Belajar intensif, tryout berkala, dan mentor terbaik siap bantu Anda tembus PTN impian.`;
 
   const ogImage =
@@ -276,7 +276,7 @@ Belajar intensif, tryout berkala, dan mentor terbaik siap bantu Anda tembus PTN 
         {
           "@type": "EducationalOrganization",
           "name": "Matrix Tutoring",
-          "description": "Bimbel dan Les Privat SNBT UTBK 2026 di Kota ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit. Belajar materi skolastik dan literasi secara mendalam.",
+          "description": "Bimbel dan Les Privat SNBT UTBK 2027 di Kota ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit. Belajar materi skolastik dan literasi secara mendalam.",
           "url": "https://lesprivat.bimbelmatrix.com/bimbingan-snbt-utbk-terbaik/kota/${nameCountry}",
           "areaServed": "Kota ${nameCountry}",
           "sameAs": [

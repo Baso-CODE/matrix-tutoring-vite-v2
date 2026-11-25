@@ -156,13 +156,13 @@ const LesPrivateSBMPTNKabupaten = () => {
   const canonicalUrl = `${baseUrl}/bimbingan-snbt-utbk-terbaik/kabupaten/${kabupatenSlug}`;
 
   const pageTitle = `🎯 Les Privat ${programName} Terbaik di Kabupaten Kabupaten ${nameCountry} | Bimbel SNBT & UTBK Matrix Tutoring`;
-  const descriptionContent = `Ikuti program les privat ${programName} terbaik di Kabupaten Kabupaten ${nameCountry} bersama Matrix Tutoring. Bimbingan intensif, guru berpengalaman, dan metode belajar terarah untuk membantu kamu lolos PTN favorit melalui SNBT UTBK 2026.`;
+  const descriptionContent = `Ikuti program les privat ${programName} terbaik di Kabupaten Kabupaten ${nameCountry} bersama Matrix Tutoring. Bimbingan intensif, guru berpengalaman, dan metode belajar terarah untuk membantu kamu lolos PTN favorit melalui SNBT UTBK 2027.`;
 
   const ogTitle = `🎯 Les Privat ${programName} di Kabupaten Kabupaten ${nameCountry} | Matrix Tutoring`;
-  const ogDescription = `Belajar lebih fokus dan efektif bersama tutor ahli Matrix Tutoring di Kabupaten Kabupaten ${nameCountry}. Raih hasil maksimal dan wujudkan impian masuk PTN lewat SNBT UTBK 2026!`;
+  const ogDescription = `Belajar lebih fokus dan efektif bersama tutor ahli Matrix Tutoring di Kabupaten Kabupaten ${nameCountry}. Raih hasil maksimal dan wujudkan impian masuk PTN lewat SNBT UTBK 2027!`;
 
   const twitterTitle = `🎯 Les Privat ${programName} di Kabupaten Kabupaten ${nameCountry} | Matrix Tutoring`;
-  const twitterDescription = `Program intensif les privat ${programName} di Kabupaten Kabupaten ${nameCountry} untuk persiapan SNBT UTBK 2026. Ayo gabung bersama tutor berpengalaman Matrix Tutoring!`;
+  const twitterDescription = `Program intensif les privat ${programName} di Kabupaten Kabupaten ${nameCountry} untuk persiapan SNBT UTBK 2027. Ayo gabung bersama tutor berpengalaman Matrix Tutoring!`;
 
   const ogImage =
     "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp";
@@ -280,7 +280,7 @@ const LesPrivateSBMPTNKabupaten = () => {
                 { 
                   "@type": "EducationalOrganization",
                   "name": "Matrix Tutoring",
-                  "description": "Bimbel dan Les Privat SNBT UTBK 2026 di Kabupaten ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
+                  "description": "Bimbel dan Les Privat SNBT UTBK 2027 di Kabupaten ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
                   "url": "https://lesprivat.bimbelmatrix.com/bimbingan-snbt-utbk-terbaik/kabupaten/${nameCountry}",
                   "areaServed": "Kabupaten ${nameCountry}",
                   "sameAs": [

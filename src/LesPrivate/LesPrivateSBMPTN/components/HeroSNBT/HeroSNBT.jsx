@@ -13,7 +13,7 @@ const HeroSNBT = () => {
       <div className="hero__snbt-content">
         <div className="hero__snbt-text">
           <h1 className="hero__snbt-title">
-            Program Intensif UTBK SNBT 2026 — Bimbel Online & Les Privat Masuk
+            Program Intensif UTBK SNBT 2027 — Bimbel Online & Les Privat Masuk
             PTN Favorit
             <br />
             <span>
@@ -22,7 +22,7 @@ const HeroSNBT = () => {
           </h1>
 
           <p className="hero__snbt-description">
-            Persiapkan diri menghadapi <strong>UTBK SNBT 2026</strong> bersama{" "}
+            Persiapkan diri menghadapi <strong>UTBK SNBT 2027</strong> bersama{" "}
             <strong>Matrix Tutoring</strong>. Dapatkan{" "}
             <strong>strategi belajar terarah</strong>,{" "}
             <strong>tutor berpengalaman</strong>, dan
@@ -52,7 +52,7 @@ const HeroSNBT = () => {
         <div className="hero__snbt-image">
           <img
             src="/images/les-private/sbmptn/model-program-utbk.png"
-            alt="Model Hero Program SNBT UTBK 2026"
+            alt="Model Hero Program SNBT UTBK 2027"
           />
         </div>
       </div>

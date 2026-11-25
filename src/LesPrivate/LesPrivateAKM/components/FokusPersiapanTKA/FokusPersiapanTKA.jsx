@@ -17,7 +17,7 @@ const FokusPersiapanTKA = () => {
             Untuk tahun 2025, TKA baru dilaksanakan untuk kelas 12 SMA atau
             kelas akhir SMK{" "}
           </b>
-          . Sementara untuk SD dan SMP, TKA akan dilaksanakan tahun 2026.
+          . Sementara untuk SD dan SMP, TKA akan dilaksanakan tahun 2027.
         </p>
         <p>
           TKA akan menjadi tolak ukur penting bagi siswa SD, SMP, hingga SMA.

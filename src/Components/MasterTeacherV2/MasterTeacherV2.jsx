@@ -1,53 +1,36 @@
+import { Star } from "lucide-react";
+import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import "./MasterTeacherV2.css";
 
-// Import Swiper styles
 import "swiper/css";
 import "swiper/css/pagination";
+import { tutorDummy } from "../../helper/DummyData/tutorDummy";
+import "./MasterTeacherV2.css";
 
-import { Star } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Autoplay, Pagination } from "swiper/modules";
-import { getAllMasterTeacherAlfa } from "../../helper/request/getAllMasterTeacherAlfa";
+/* =========================================================
+   LOCAL MASTER TEACHER DATA
+========================================================= */
+
+const dataTutor = tutorDummy.data;
 
 const MasterTeacherV2 = ({ location }) => {
-  const [dataTutor, setDataTutor] = useState([]);
-  const swiperRef = useRef(null);
+  /* =======================================================
+     RATING STARS
+  ======================================================= */
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const result = await getAllMasterTeacherAlfa();
-        setDataTutor(result.data);
-      } catch (error) {
-        console.error("Error Fetching master teacher data:", error);
-      }
-    };
-    fetchData();
-  }, []);
-
-  const handleMouseEnter = () => {
-    if (swiperRef.current && swiperRef.current.swiper) {
-      swiperRef.current.swiper.autoplay.stop();
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (swiperRef.current && swiperRef.current.swiper) {
-      swiperRef.current.swiper.autoplay.start();
-    }
-  };
-
-  const renderStars = (count) => {
+  const renderStars = (count = 5) => {
     return (
-      <div className="rating-stars">
-        {[...Array(count)].map((_, i) => (
+      <div
+        className="rating-stars"
+        aria-label={`Rating ${count} dari 5 bintang`}>
+        {Array.from({ length: count }, (_, index) => (
           <Star
-            key={i}
+            key={index}
             className="star-icon-master-teacher"
-            fill="#FFC107" // Membuat bagian dalam bintang terisi warna kuning
-            color="#FFC107" // Mengubah warna garis pinggir bintang menjadi kuning
-            size={18} // Opsional: mengatur ukuran bintang jika diperlukan
+            fill="#FFC107"
+            color="#FFC107"
+            size={18}
+            aria-hidden="true"
           />
         ))}
       </div>
@@ -58,16 +41,15 @@ const MasterTeacherV2 = ({ location }) => {
     <div className="container-full-master-teacher-v2">
       <div className="container-all">
         <div className="superparent-container-master-teacher-v2">
+          {/* HEADER */}
           <h2 className="title-master-teacher-v2">MASTER TEACHER</h2>
+
           <p className="child-title-master-teacher-v2">BERPENGALAMAN</p>
 
-          <div
-            className="container-master-teacher-v2"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}>
+          {/* MASTER TEACHER CAROUSEL */}
+          <div className="container-master-teacher-v2">
             <Swiper
-              ref={swiperRef}
-              loop={true}
+              loop={dataTutor.length > 4}
               slidesPerView={4}
               spaceBetween={10}
               pagination={{
@@ -76,56 +58,67 @@ const MasterTeacherV2 = ({ location }) => {
               autoplay={{
                 delay: 1000,
                 disableOnInteraction: false,
+                pauseOnMouseEnter: true,
               }}
               modules={[Autoplay, Pagination]}
               className="mySwiper"
               breakpoints={{
-                320: { slidesPerView: 1, spaceBetween: 4 },
-                768: { slidesPerView: 2, spaceBetween: 12 },
-                1024: { slidesPerView: 3, spaceBetween: 6 },
-                1200: { slidesPerView: 4, spaceBetween: 10 },
+                0: {
+                  slidesPerView: 1,
+                  spaceBetween: 4,
+                },
+                768: {
+                  slidesPerView: 2,
+                  spaceBetween: 12,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 6,
+                },
+                1200: {
+                  slidesPerView: 4,
+                  spaceBetween: 10,
+                },
               }}>
-              {dataTutor?.map((tutor, index) => (
-                <SwiperSlide key={index}>
+              {dataTutor.map((tutor) => (
+                <SwiperSlide key={tutor.id}>
                   <div className="card-master-teacher-v2">
+                    {/* TEACHER IMAGE */}
                     <img
                       loading="lazy"
-                      src={tutor?.url_image}
-                      alt={`Foto ${
-                        tutor?.nama
-                      }, seorang tutor berpengalaman di bidang ${
-                        tutor?.jurusan
-                      } di ${location ? `${location}` : ""} - Matrix Tutoring`}
+                      decoding="async"
+                      src={tutor.url_image}
+                      alt={`Foto ${tutor.nama}, tutor berpengalaman di bidang ${tutor.jurusan}${
+                        location ? ` di ${location}` : ""
+                      } - Matrix Tutoring`}
                       className="img-card-master-teacher-v2"
                     />
+
+                    {/* TEACHER NAME */}
                     <h3 className="nama-master-teacher-v2">{tutor.nama}</h3>
+
+                    {/* SUBJECTS */}
                     <p className="mapel-master-teacher-v2">
                       Tutor:{" "}
-                      {tutor?.MapelList && tutor.MapelList.length > 0
-                        ? tutor?.MapelList.map((mapel, i) => (
-                            <span key={i}>
-                              {mapel?.title}
-
-                              {i < tutor.MapelList.length - 1 ? ", " : ""}
-                            </span>
-                          ))
+                      {tutor.MapelList?.length > 0
+                        ? tutor.MapelList.map((mapel) => mapel.title).join(", ")
                         : "Tidak ada data mata pelajaran"}
                     </p>
+
+                    {/* PROGRAMS */}
                     <p className="program-master-teacher-v2">
                       Program:{" "}
-                      {tutor?.Grades && tutor.Grades.length > 0
-                        ? tutor?.Grades.map((grade, i) => (
-                            <span key={i}>
-                              {grade?.title}
-
-                              {i < tutor.Grades.length - 1 ? ", " : ""}
-                            </span>
-                          ))
+                      {tutor.Grades?.length > 0
+                        ? tutor.Grades.map((grade) => grade.title).join(", ")
                         : "Tidak ada data program"}
                     </p>
+
+                    {/* RATING */}
                     <div className="rating-container-v2">{renderStars(5)}</div>
+
+                    {/* UNIVERSITY */}
                     <p className="univ-jurusan-text">
-                      {tutor?.jurusan} - {tutor?.universitas}
+                      {tutor.jurusan} - {tutor.universitas}
                     </p>
                   </div>
                 </SwiperSlide>

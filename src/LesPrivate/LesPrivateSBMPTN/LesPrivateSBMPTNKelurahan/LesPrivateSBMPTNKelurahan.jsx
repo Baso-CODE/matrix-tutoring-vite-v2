@@ -149,14 +149,14 @@ const LesPrivateSBMPTNKelurahan = () => {
 
   const canonicalUrl = `${baseUrl}/bimbingan-snbt-utbk-terbaik/kelurahan/${kelurahanSlug}`;
 
-  const pageTitle = `🎯 Les Privat & Bimbel SNBT UTBK 2026 di Kelurahan ${nameCountry} | Matrix Tutoring`;
-  const descriptionContent = `Les privat ${programName} terbaik di Kelurahan ${nameCountry} bersama tutor berpengalaman. Program intensif, materi terstruktur, dan latihan soal lengkap untuk bantu kamu lolos PTN favorit tahun 2026.`;
+  const pageTitle = `🎯 Les Privat & Bimbel SNBT UTBK 2027 di Kelurahan ${nameCountry} | Matrix Tutoring`;
+  const descriptionContent = `Les privat ${programName} terbaik di Kelurahan ${nameCountry} bersama tutor berpengalaman. Program intensif, materi terstruktur, dan latihan soal lengkap untuk bantu kamu lolos PTN favorit tahun 2027.`;
 
-  const ogTitle = `🎯 Les Privat & Bimbel SNBT UTBK 2026 di Kelurahan ${nameCountry} | Matrix Tutoring`;
+  const ogTitle = `🎯 Les Privat & Bimbel SNBT UTBK 2027 di Kelurahan ${nameCountry} | Matrix Tutoring`;
   const ogDescription = `Belajar lebih fokus dengan les privat ${programName} di Kelurahan ${nameCountry}. Dapatkan bimbingan intensif dan strategi jitu dari tutor profesional untuk sukses masuk PTN impian.`;
 
-  const twitterTitle = `🎯 Les Privat & Bimbel SNBT UTBK 2026 di Kelurahan ${nameCountry} | Matrix Tutoring`;
-  const twitterDescription = `Les privat ${programName} terbaik di Kelurahan ${nameCountry}. Belajar dengan tutor ahli, latihan intensif, dan strategi sukses UTBK 2026 hanya di Matrix Tutoring.`;
+  const twitterTitle = `🎯 Les Privat & Bimbel SNBT UTBK 2027 di Kelurahan ${nameCountry} | Matrix Tutoring`;
+  const twitterDescription = `Les privat ${programName} terbaik di Kelurahan ${nameCountry}. Belajar dengan tutor ahli, latihan intensif, dan strategi sukses UTBK 2027 hanya di Matrix Tutoring.`;
 
   const ogImage =
     "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp";
@@ -274,7 +274,7 @@ const LesPrivateSBMPTNKelurahan = () => {
                 { 
                   "@type": "EducationalOrganization",
                   "name": "Matrix Tutoring",
-                  "description": "Bimbel dan Les Privat SNBT UTBK 2026 di Kelurahan ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
+                  "description": "Bimbel dan Les Privat SNBT UTBK 2027 di Kelurahan ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
                   "url": "https://lesprivat.bimbelmatrix.com/bimbingan-snbt-utbk-terbaik/kelurahan/${nameCountry}",
                   "areaServed":  Kelurahan ${nameCountry}",
                   "sameAs": [

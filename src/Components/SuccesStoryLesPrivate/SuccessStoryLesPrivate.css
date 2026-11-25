@@ -1,55 +1,921 @@
-/* SuccessStory.css */
+/* =========================================================
+   SUCCESS STORY
+========================================================= */
+
 .success-story-container {
-  text-align: center;
   padding-top: 30px;
   padding-bottom: 30px;
+
+  text-align: center;
 }
 
+/* =========================================================
+   HEADER
+========================================================= */
+
 .success-story-container h2 {
-  font-size: 1.7rem;
-  font-family: "Poppins", sans-serif;
-  font-weight: 800;
   margin: 0;
-  text-transform: uppercase;
-  font-style: normal;
+
   color: #333333;
+
+  font-size: 1.7rem;
+  font-weight: 800;
+
+  text-transform: uppercase;
 }
+
 .success-story-description {
-  font-size: 0.9rem;
   margin-bottom: 30px;
-  font-family: "Poppins", sans-serif;
+
   color: #555555;
-  font-weight: normal;
+
+  font-size: 1rem;
+  font-weight: 400;
 }
+
+/* =========================================================
+   GRID
+========================================================= */
 
 .success-story-content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-gap: 20px;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+
+  align-items: stretch;
 }
+
+/* =========================================================
+   LIQUID GLASS ITEM
+========================================================= */
 
 .success-story-item {
-  background-color: #fff;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+
+  min-width: 0;
+
+  padding: 8px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(0, 123, 255, 0.16);
+
+  border-radius: 22px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.76),
+    rgba(255, 255, 255, 0.48)
+  );
+
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 16px 36px -24px rgba(0, 123, 255, 0.32);
+
+  cursor: pointer;
+
+  appearance: none;
+
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease;
 }
+
+/* highlight kaca */
+
+.success-story-item::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  z-index: 4;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 1),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* soft reflection */
+
+.success-story-item::after {
+  content: "";
+
+  position: absolute;
+
+  right: -35px;
+  bottom: -45px;
+
+  width: 120px;
+  height: 120px;
+
+  border-radius: 50%;
+
+  background: rgba(0, 123, 255, 0.06);
+
+  filter: blur(22px);
+
+  pointer-events: none;
+}
+
+.success-story-item:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(0, 123, 255, 0.28);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.6)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 22px 45px -22px rgba(0, 123, 255, 0.36);
+}
+
+/* =========================================================
+   IMAGE
+========================================================= */
 
 .success-story-item img {
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
   width: 100%;
   height: 100%;
+
   object-fit: contain;
-  border-radius: 10px;
+
+  border-radius: 16px;
+
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
 }
 
-@media (max-width: 768px) {
+.success-story-item:hover img {
+  transform: scale(1.02);
+
+  filter: brightness(0.96);
+}
+
+/* =========================================================
+   ZOOM BUTTON
+========================================================= */
+
+.success-story-zoom {
+  position: absolute;
+
+  right: 18px;
+  bottom: 18px;
+
+  z-index: 5;
+
+  display: flex;
+
+  width: 42px;
+  height: 42px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.48);
+
+  border-radius: 50%;
+
+  background: rgba(0, 123, 255, 0.34);
+
+  color: #ffffff;
+
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 24px -16px rgba(0, 43, 110, 0.5);
+
+  opacity: 0;
+
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.success-story-item:hover .success-story-zoom {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+.success-story-zoom svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================================
+   MODAL BACKDROP
+========================================================= */
+
+.success-story-modal {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 99999;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(5, 20, 45, 0.58);
+
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+
+  animation: successStoryFadeIn 0.22s ease;
+}
+
+/* =========================================================
+   MODAL CONTENT
+========================================================= */
+
+.success-story-modal-content {
+  position: relative;
+
+  max-width: min(92vw, 900px);
+  max-height: 88vh;
+
+  overflow: hidden;
+
+  padding: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+
+  border-radius: 26px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0.1)
+  );
+
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 28px 70px rgba(0, 0, 0, 0.3);
+
+  animation: successStoryZoomIn 0.25s ease;
+}
+
+.success-story-modal-image {
+  display: block;
+
+  max-width: 100%;
+  max-height: calc(88vh - 20px);
+
+  object-fit: contain;
+
+  border-radius: 18px;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.success-story-modal-close {
+  position: fixed;
+
+  top: 24px;
+  right: 24px;
+
+  z-index: 100000;
+
+  display: flex;
+
+  width: 46px;
+  height: 46px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.34);
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.14);
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 30px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.success-story-modal-close:hover {
+  transform: scale(1.06);
+
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.success-story-modal-close svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes successStoryFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes successStoryZoomIn {
+  from {
+    opacity: 0;
+
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
   .success-story-content {
-    gap: 10px;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
   }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
   .success-story-container h2 {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
   }
+
   .success-story-description {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
+  }
+
+  .success-story-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .success-story-item {
+    padding: 5px;
+
+    border-radius: 16px;
+  }
+
+  .success-story-item img {
+    border-radius: 12px;
+  }
+
+  .success-story-zoom {
+    right: 10px;
+    bottom: 10px;
+
+    width: 36px;
+    height: 36px;
+
+    opacity: 1;
+
+    transform: none;
+  }
+
+  .success-story-modal {
+    padding: 16px;
+  }
+
+  .success-story-modal-content {
+    max-width: 94vw;
+
+    padding: 6px;
+
+    border-radius: 20px;
+  }
+
+  .success-story-modal-image {
+    border-radius: 14px;
+  }
+
+  .success-story-modal-close {
+    top: 16px;
+    right: 16px;
+
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .success-story-content {
+    gap: 8px;
+  }
+
+  .success-story-item {
+    border-radius: 14px;
+  }
+
+  .success-story-item img {
+    border-radius: 10px;
+  }
+
+  .success-story-zoom {
+    width: 32px;
+    height: 32px;
+  }
+
+  .success-story-zoom svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* =========================================================
+   SUCCESS STORY - LOAD MORE LIQUID GLASS
+========================================================= */
+
+.success-story-section {
+  scroll-margin-top: 100px;
+}
+
+.success-story-load-more-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-top: 32px;
+}
+
+.success-story-counter {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.success-story-counter strong {
+  color: #0756ad;
+
+  font-weight: 700;
+}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.success-story-progress {
+  position: relative;
+
+  width: 160px;
+  height: 4px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.success-story-progress-fill {
+  display: block;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #007bff;
+
+  transition: width 0.35s ease;
+}
+
+/* =========================================================
+   IPHONE LIQUID GLASS CAPSULE BUTTON
+========================================================= */
+
+.success-story-load-more {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 50px;
+  max-width: 100%;
+
+  padding: 12px 22px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(0, 123, 255, 0.22);
+  border-radius: 999px;
+
+  background: rgba(221, 237, 255, 0.88);
+
+  color: #0756ad;
+
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  line-height: 1.4;
+
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 24px -12px rgba(0, 123, 255, 0.35);
+
+  cursor: pointer;
+  appearance: none;
+  touch-action: manipulation;
+
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+/* GLASS REFLECTION */
+
+.success-story-load-more::before {
+  content: "";
+
+  position: absolute;
+
+  top: 1px;
+  left: 14%;
+  right: 14%;
+
+  height: 1px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  pointer-events: none;
+}
+
+/* SOFT INNER REFLECTION */
+
+.success-story-load-more::after {
+  content: "";
+
+  position: absolute;
+
+  top: 3px;
+  left: 7px;
+  right: 7px;
+
+  height: 42%;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.22);
+
+  pointer-events: none;
+}
+
+/* BUTTON TEXT */
+
+.success-story-load-more-text {
+  position: relative;
+
+  z-index: 1;
+}
+
+/* ADDITIONAL CARD COUNTER */
+
+.success-story-load-more-count {
+  position: relative;
+
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-width: 28px;
+
+  padding: 4px 8px;
+
+  border: 1px solid rgba(0, 123, 255, 0.12);
+  border-radius: 999px;
+
+  background: rgba(0, 123, 255, 0.09);
+
+  color: #0756ad;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.success-story-load-more-icon {
+  position: relative;
+
+  z-index: 1;
+
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  transition: transform 0.22s ease;
+}
+
+/* =========================================================
+   HOVER & ACTIVE
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .success-story-load-more:hover {
+    transform: translateY(-2px);
+
+    background-color: #d1e7ff;
+
+    border-color: rgba(0, 123, 255, 0.32);
+
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 1),
+      0 12px 30px -14px rgba(0, 123, 255, 0.45);
+  }
+
+  .success-story-load-more:hover .success-story-load-more-icon {
+    transform: translateY(2px);
+  }
+}
+
+.success-story-load-more:active {
+  transform: scale(0.97);
+}
+
+.success-story-load-more:focus-visible,
+.success-story-show-less:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   SHOW LESS BUTTON
+========================================================= */
+
+.success-story-show-less {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 44px;
+
+  padding: 8px 14px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: #0756ad;
+
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.success-story-show-less:hover {
+  background-color: rgba(0, 123, 255, 0.07);
+
+  color: #00438c;
+}
+
+.success-story-show-less svg {
+  width: 16px;
+  height: 16px;
+}
+
+.success-story-empty {
+  padding: 20px 0;
+
+  color: #64748b;
+
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   TABLET & MOBILE - PERFORMANCE OPTIMIZATION
+========================================================= */
+
+@media (max-width: 1024px) {
+  .success-story-item {
+    background: #f5faff;
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .success-story-item::after {
+    display: none;
+  }
+
+  .success-story-zoom {
+    background: rgba(0, 89, 190, 0.85);
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .success-story-load-more {
+    background: #dfedff;
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .success-story-modal {
+    background: rgba(5, 20, 45, 0.88);
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .success-story-modal-content,
+  .success-story-modal-close {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .success-story-load-more-wrapper {
+    margin-top: 24px;
+
+    gap: 12px;
+  }
+
+  .success-story-load-more {
+    gap: 9px;
+
+    min-height: 46px;
+
+    padding: 10px 16px;
+
+    font-size: 0.78rem;
+  }
+
+  .success-story-load-more-count {
+    min-width: 24px;
+
+    padding: 3px 6px;
+
+    font-size: 0.65rem;
+  }
+
+  .success-story-counter {
+    font-size: 0.75rem;
+  }
+
+  .success-story-progress {
+    width: 135px;
+  }
+
+  .success-story-load-more-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .success-story-show-less {
+    font-size: 0.72rem;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 375px) {
+  .success-story-load-more {
+    gap: 6px;
+
+    padding: 10px 12px;
+
+    font-size: 0.72rem;
+  }
+
+  .success-story-load-more-count {
+    font-size: 0.62rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .success-story-item,
+  .success-story-item img,
+  .success-story-zoom,
+  .success-story-load-more,
+  .success-story-load-more-icon,
+  .success-story-progress-fill,
+  .success-story-show-less {
+    transition: none;
+  }
+
+  .success-story-modal,
+  .success-story-modal-content {
+    animation: none;
   }
 }
