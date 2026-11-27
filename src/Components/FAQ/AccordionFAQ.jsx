@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { getAllFAQ } from "../../helper/request/getAllfaq";
+import { useRef, useState } from "react";
+import { faqDummy } from "../../helper/DummyData/faqDummy";
 import "./AccordionFAQ.css";
 
 const Accordion = ({ title, content, isOpen, onClick }) => {
@@ -39,79 +39,39 @@ const Accordion = ({ title, content, isOpen, onClick }) => {
 };
 
 const AccordionFAQ = () => {
-  const [dataFaq, setDataFaq] = useState([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    const fetchDataFaq = async () => {
-      setIsLoading(true);
-      setError(null);
-      try {
-        const faqData = await getAllFAQ();
-        if (faqData && Array.isArray(faqData.data)) {
-          setDataFaq(faqData.data);
-          if (faqData.data.length > 0) {
-            setActiveIndex(0);
-          } else {
-            setActiveIndex(null);
-          }
-        } else {
-          const errorMessage =
-            faqData.message ||
-            "Data FAQ tidak tersedia atau format tidak sesuai.";
-          console.error("API error for FAQ data:", errorMessage);
-          setError(errorMessage);
-          setDataFaq([]);
-          setActiveIndex(null);
-        }
-      } catch (err) {
-        console.error("Error fetching FAQ:", err);
-        setError("Gagal memuat data FAQ. Silakan coba lagi nanti.");
-        setDataFaq([]);
-        setActiveIndex(null);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchDataFaq();
-  }, []);
+  const [activeIndex, setActiveIndex] = useState(
+    faqDummy.length > 0 ? 0 : null,
+  );
 
   const handleAccordionClick = (index) => {
-    setActiveIndex(activeIndex === index ? null : index);
+    setActiveIndex((prevIndex) => (prevIndex === index ? null : index));
   };
 
   return (
-    <>
-      <div className="main-container-faq">
-        <div className="main-wrapper-faq">
-          <div className="accordion-title-faq">Frequently Asked Question</div>
-          <div className="accordion-wrapper-faq">
-            {isLoading ? (
-              <p className="text-center text-gray-600">Memuat FAQ...</p>
-            ) : error ? (
-              <p className="text-center text-red-500">{error}</p>
-            ) : dataFaq.length > 0 ? (
-              dataFaq.map((item, index) => (
-                <Accordion
-                  key={item.id || index}
-                  title={item.pertanyaan}
-                  content={item.jawaban}
-                  isOpen={index === activeIndex}
-                  onClick={() => handleAccordionClick(index)}
-                />
-              ))
-            ) : (
-              <p className="text-center text-gray-600">
-                Tidak ada FAQ yang tersedia saat ini.
-              </p>
-            )}
-          </div>
+    <div className="main-container-faq">
+      <div className="main-wrapper-faq">
+        <div className="accordion-title-faq">Frequently Asked Question</div>
+
+        <div className="accordion-wrapper-faq">
+          {faqDummy.length > 0 ? (
+            faqDummy.map((item, index) => (
+              <Accordion
+                key={item.id}
+                id={item.id}
+                title={item.pertanyaan}
+                content={item.jawaban}
+                isOpen={index === activeIndex}
+                onClick={() => handleAccordionClick(index)}
+              />
+            ))
+          ) : (
+            <p className="text-center text-gray-600">
+              Tidak ada FAQ yang tersedia saat ini.
+            </p>
+          )}
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
