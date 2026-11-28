@@ -1,390 +1,228 @@
 .container-full-master-teacher-v2 {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #007bff;
-}
-
-.container-full-master-teacher-v2::before {
-  content: "";
-  position: absolute;
-  top: -100px;
-  left: -70px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  filter: blur(46px);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.container-full-master-teacher-v2::after {
-  content: "";
-  position: absolute;
-  right: -100px;
-  bottom: -120px;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  filter: blur(52px);
-  pointer-events: none;
-  z-index: -1;
+  background-color: #007bff;
 }
 
 .superparent-container-master-teacher-v2 {
-  position: relative;
-  z-index: 2;
-  padding-top: 5%;
-  padding-bottom: 5%;
+  padding-top: 60px;
+  padding-bottom: 60px;
 }
 
 .title-master-teacher-v2 {
-  margin: 0;
   text-align: center;
+  font-weight: 900;
   color: #ffffff;
-  font-family: "Poppins", sans-serif;
-  font-size: 1.7rem;
-  font-weight: 800;
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  text-transform: uppercase;
 }
 
 .child-title-master-teacher-v2 {
-  margin-top: 4px;
-  margin-bottom: 30px;
+  margin-top: 0;
   text-align: center;
-  color: rgba(255, 255, 255, 0.88);
-  font-family: "Poppins", sans-serif;
+  color: #ffffff;
   font-weight: 400;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
 }
 
 .container-master-teacher-v2 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.container-master-teacher-v2 .swiper {
   width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  overflow: hidden;
-  list-style: none;
-  padding: 0;
-  z-index: 1;
 }
 
-.container-master-teacher-v2 .swiper-wrapper {
-  padding-top: 66px;
-  padding-bottom: 52px;
+/* SWIPER */
+.container-master-teacher-v2 .mySwiper {
+  padding-bottom: 55px !important; /* penting agar bullet tidak menimpa card */
 }
 
 .container-master-teacher-v2 .swiper-slide {
-  display: flex;
   height: auto !important;
+  display: flex;
 }
 
+/* CARD */
 .card-master-teacher-v2 {
-  position: relative;
-  isolation: isolate;
-  display: flex;
   width: 100%;
-  min-width: 0;
-  height: 340px;
-  flex-direction: column;
-  justify-content: space-between;
+  height: 100%;
   box-sizing: border-box;
-  padding: 70px 20px 20px;
-  overflow: visible;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 24px;
-  background:
-    radial-gradient(
-      circle at 18% 10%,
-      rgba(255, 255, 255, 0.22),
-      transparent 34%
-    ),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09));
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 22px 45px -24px rgba(0, 43, 110, 0.52);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  margin-top: 2rem;
+
+  padding: 24px 18px 20px;
+  border-radius: 20px;
+
+  /* liquid glass putih bening */
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+
   transition:
     transform 0.3s ease,
-    border-color 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
-.card-master-teacher-v2::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.9),
-    transparent
-  );
-  pointer-events: none;
+.card-master-teacher-v2:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 14px 30px rgba(0, 0, 0, 0.18);
 }
 
-.card-master-teacher-v2::after {
-  content: "";
-  position: absolute;
-  right: -45px;
-  bottom: -55px;
-  width: 150px;
-  height: 150px;
+/* FOTO */
+.img-wrapper-master-teacher-v2 {
+  width: 110px;
+  height: 110px;
+  min-width: 110px;
+  min-height: 110px;
+  margin-bottom: 15px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  filter: blur(20px);
-  pointer-events: none;
-  transition:
-    transform 0.35s ease,
-    opacity 0.35s ease;
-}
+  overflow: hidden;
 
-@media (hover: hover) and (pointer: fine) {
-  .card-master-teacher-v2:hover {
-    transform: translateY(-7px);
-    border-color: rgba(255, 255, 255, 0.42);
-    background:
-      radial-gradient(
-        circle at 18% 10%,
-        rgba(255, 255, 255, 0.28),
-        transparent 34%
-      ),
-      linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.28),
-        rgba(255, 255, 255, 0.14)
-      );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.44),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-      0 30px 58px -24px rgba(0, 43, 110, 0.68);
-    cursor: pointer;
-  }
-
-  .card-master-teacher-v2:hover::after {
-    transform: translate(-8px, -6px) scale(1.08);
-    opacity: 0.95;
-  }
-
-  .card-master-teacher-v2:hover .img-card-master-teacher-v2 {
-    transform: translateY(-3px) scale(1.04);
-  }
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 .img-card-master-teacher-v2 {
-  position: relative;
-  z-index: 3;
-  display: block;
-  width: 120px;
-  height: 120px;
-  flex-shrink: 0;
-  margin: -132px auto 16px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border: 4px solid rgba(255, 255, 255, 0.82);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  backdrop-filter: blur(16px) saturate(170%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 14px 30px -16px rgba(0, 43, 110, 0.62);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  display: block;
 }
 
+/* TEXT */
 .nama-master-teacher-v2 {
-  position: relative;
-  z-index: 2;
-  flex-shrink: 0;
-  margin: 0 0 6px;
-  color: #ffffff;
-  font-family: "Poppins", sans-serif;
-  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.35;
+  font-size: 1rem;
+  color: #f1f1f1;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
 }
 
 .mapel-master-teacher-v2,
 .program-master-teacher-v2 {
-  position: relative;
-  z-index: 2;
-  margin-top: 5px;
-  margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-family: "Poppins", sans-serif;
-  font-size: 0.84rem;
   font-weight: 400;
-  line-height: 1.5;
+  color: #f3f3f3;
+  margin: 3px 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
+.mapel-master-teacher-v2 strong,
+.program-master-teacher-v2 strong {
+  color: #f3f3f3;
+}
+
+/* RATING */
 .rating-container-v2 {
-  position: relative;
-  z-index: 2;
   display: flex;
   justify-content: center;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  color: #ffc107;
+  margin: 10px 0;
 }
 
 .rating-stars {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 8px 18px -14px rgba(0, 43, 110, 0.5);
 }
 
 .star-icon-master-teacher {
+  width: 22px;
+  height: 22px;
+
+  margin: 0 2px;
+
   flex-shrink: 0;
+
+  color: #ffc107;
+  fill: #ffc107;
+  stroke: #ffc107;
+  stroke-width: 1.5;
 }
 
+/* UNIVERSITAS */
 .univ-jurusan-text {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
-  margin-bottom: 0;
   color: #ffffff;
-  font-family: "Poppins", sans-serif;
-  font-size: 0.84rem;
   font-weight: 700;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  margin-top: auto;
+  padding-top: 10px;
+  line-height: 1.3;
 }
 
-.jurusan-master-teacher-v2,
-.univ-master-teacher-v2,
-.parent-jurusan-master-teacher-v2 {
-  display: none;
-}
-
-.ratting-master-teacher-v2 {
-  line-height: 18px;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.82);
-  margin-top: 12px;
-  flex-shrink: 0;
-}
-
+/* PAGINATION - balik ke bawah */
 .container-master-teacher-v2 .swiper-pagination {
   bottom: 0 !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .container-master-teacher-v2 .swiper-pagination-bullet {
-  width: 9px;
-  height: 9px;
-  margin: 0 4px !important;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.65);
   opacity: 1;
-  transition:
-    width 0.25s ease,
-    border-radius 0.25s ease,
-    background 0.25s ease;
+  width: 8px;
+  height: 8px;
+  transition: all 0.3s ease;
 }
 
 .container-master-teacher-v2 .swiper-pagination-bullet-active {
-  width: 26px;
-  border-radius: 999px;
   background: #ffffff;
+  width: 24px;
+  border-radius: 999px;
 }
 
-@media only screen and (min-width: 320px) and (max-width: 896px) {
-  .superparent-container-master-teacher-v2 {
-    padding-top: 10%;
-    padding-bottom: 10%;
-  }
-
+/* RESPONSIVE */
+@media (max-width: 768px) {
   .title-master-teacher-v2 {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
   }
 
   .child-title-master-teacher-v2 {
     font-size: 0.9rem;
+    margin-bottom: 25px;
   }
 
-  .container-master-teacher-v2 .swiper-wrapper {
-    padding-top: 62px;
-    padding-bottom: 52px;
+  .superparent-container-master-teacher-v2 {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .img-wrapper-master-teacher-v2 {
+    width: 95px;
+    height: 95px;
+    min-width: 95px;
+    min-height: 95px;
   }
 
   .card-master-teacher-v2 {
-    height: 330px;
-    padding: 68px 18px 18px;
-    border-radius: 22px;
+    padding: 20px 16px 18px;
   }
 
-  .img-card-master-teacher-v2 {
-    width: 110px;
-    height: 110px;
-    margin-top: -124px;
-  }
-
-  .nama-master-teacher-v2 {
-    font-size: 0.95rem;
-  }
-
-  .mapel-master-teacher-v2,
-  .program-master-teacher-v2,
-  .univ-jurusan-text {
-    font-size: 0.82rem;
-  }
-}
-
-@media only screen and (min-width: 1024px) {
-  .card-master-teacher-v2 {
-    height: 320px;
-  }
-}
-
-@media only screen and (min-width: 1200px) {
-  .card-master-teacher-v2 {
-    height: 330px;
+  .container-master-teacher-v2 .mySwiper {
+    padding-bottom: 50px !important;
   }
 }
 
 /* =========================================================
-   BEST TEACHER OF THE MONTH - LIQUID GLASS IPHONE
+   BEST TEACHER - LIQUID GLASS
 ========================================================= */
 
 .best-teacher-highlight-v2 {
-  position: relative;
-
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 
   gap: 16px;
 
   width: 100%;
-  margin: 0 auto 32px;
+
+  margin: 0 auto 35px;
 }
 
 /* =========================================================
@@ -406,12 +244,12 @@
   border: 1px solid rgba(255, 255, 255, 0.48);
   border-radius: 26px;
 
-  background: rgba(255, 255, 255, 0.19);
+  background: rgba(255, 255, 255, 0.2);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 42px -12px rgba(0, 35, 110, 0.38);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+    0 18px 40px rgba(0, 40, 110, 0.22);
 
   cursor: zoom-in;
   appearance: none;
@@ -421,8 +259,6 @@
     background-color 0.3s ease,
     box-shadow 0.3s ease;
 }
-
-/* GLASS REFLECTION */
 
 .best-teacher-card-v2::before {
   content: "";
@@ -435,18 +271,24 @@
 
   height: 1px;
 
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.85);
 
   pointer-events: none;
 }
 
-.best-teacher-card-v2:active {
-  transform: scale(0.98);
+.best-teacher-card-v2:hover {
+  transform: translateY(-4px);
+
+  background: rgba(255, 255, 255, 0.28);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 24px 48px rgba(0, 40, 110, 0.28);
 }
 
-/* =========================================================
-   BEST TEACHER IMAGE
-========================================================= */
+.best-teacher-card-v2:active {
+  transform: scale(0.985);
+}
 
 .best-teacher-image-v2 {
   display: block;
@@ -468,32 +310,34 @@
 .best-teacher-zoom-v2 {
   position: absolute;
 
-  right: 18px;
-  bottom: 18px;
+  right: 17px;
+  bottom: 17px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
 
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
 
-  background: rgba(6, 53, 135, 0.88);
+  background: rgba(8, 55, 135, 0.86);
 
   color: #ffffff;
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 8px 20px rgba(0, 40, 110, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 5px 15px rgba(0, 35, 100, 0.25);
+
+  font-size: 15px;
 
   pointer-events: none;
 }
 
 /* =========================================================
-   LIQUID GLASS DETAIL BUTTON
+   LIQUID GLASS BUTTON
 ========================================================= */
 
 .best-teacher-detail-button-v2 {
@@ -503,52 +347,39 @@
   align-items: center;
   justify-content: center;
 
-  gap: 8px;
+  gap: 9px;
 
   min-height: 44px;
 
-  padding: 11px 24px;
+  padding: 11px 23px;
 
-  overflow: hidden;
-
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 999px;
 
   background: rgba(255, 255, 255, 0.18);
 
   color: #ffffff;
 
-  font-family: "Poppins", sans-serif;
+  font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
 
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    0 8px 24px -12px rgba(0, 40, 120, 0.42);
-
   cursor: pointer;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 22px rgba(0, 40, 120, 0.16);
 
   transition:
     transform 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+    background-color 0.25s ease;
 }
 
-.best-teacher-detail-button-v2::before {
-  content: "";
+.best-teacher-detail-button-v2:hover {
+  background: rgba(255, 255, 255, 0.3);
 
-  position: absolute;
-
-  top: 0;
-  left: 18%;
-  right: 18%;
-
-  height: 1px;
-
-  background: rgba(255, 255, 255, 0.85);
-
-  pointer-events: none;
+  transform: translateY(-2px);
 }
 
 .best-teacher-detail-button-v2:active {
@@ -566,7 +397,7 @@
 
   gap: 16px;
 
-  margin: 38px auto 0;
+  margin: 36px auto 25px;
 }
 
 .master-teacher-divider-v2 span {
@@ -576,13 +407,12 @@
   background: rgba(255, 255, 255, 0.4);
 }
 
-.master-teacher-divider-v2 h3 {
+.master-teacher-divider-v2 p {
   margin: 0;
 
   color: #ffffff;
 
-  font-family: "Poppins", sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
 
   text-align: center;
@@ -600,20 +430,18 @@
   width: max-content;
 
   max-width: calc(100vw - 32px);
-
-  max-height: calc(100vh - 40px);
   max-height: calc(100dvh - 40px);
 
   margin: auto;
   padding: 0;
 
-  overflow: auto;
-  overscroll-behavior: contain;
-
   border: none;
   border-radius: 24px;
 
   background: transparent;
+
+  overflow: auto;
+  overscroll-behavior: contain;
 
   color: #ffffff;
 }
@@ -636,7 +464,7 @@
 }
 
 /* =========================================================
-   MODAL LIQUID GLASS CONTENT
+   LIQUID GLASS MODAL CONTENT
 ========================================================= */
 
 .best-teacher-modal-content-v2 {
@@ -646,14 +474,12 @@
   flex-direction: column;
   align-items: center;
 
-  box-sizing: border-box;
-
   padding: 10px;
 
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 24px;
 
-  background: rgba(15, 43, 85, 0.96);
+  background: rgba(20, 46, 86, 0.96);
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
@@ -674,21 +500,20 @@
 
   width: 100%;
 
-  box-sizing: border-box;
-
   padding: 3px 3px 10px;
+
+  box-sizing: border-box;
 }
 
 .best-teacher-modal-header-v2 span {
   color: #ffffff;
 
-  font-family: "Poppins", sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
 }
 
 /* =========================================================
-   MODAL CLOSE BUTTON
+   CLOSE BUTTON
 ========================================================= */
 
 .best-teacher-modal-close-v2 {
@@ -698,17 +523,19 @@
 
   flex-shrink: 0;
 
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
 
   padding: 0;
 
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
 
   background: rgba(255, 255, 255, 0.15);
 
   color: #ffffff;
+
+  font-size: 15px;
 
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 
@@ -719,8 +546,14 @@
     transform 0.2s ease;
 }
 
+.best-teacher-modal-close-v2:hover {
+  background: rgba(255, 255, 255, 0.28);
+
+  transform: scale(1.05);
+}
+
 .best-teacher-modal-close-v2:active {
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 
 /* =========================================================
@@ -733,44 +566,12 @@
   width: auto;
   height: auto;
 
-  max-width: min(600px, calc(100vw - 56px));
-
-  max-height: calc(100vh - 130px);
-  max-height: calc(100dvh - 130px);
+  max-width: min(580px, calc(100vw - 56px));
+  max-height: calc(100dvh - 120px);
 
   border-radius: 15px;
 
   object-fit: contain;
-}
-
-/* =========================================================
-   DESKTOP HOVER
-========================================================= */
-
-@media (hover: hover) and (pointer: fine) {
-  .best-teacher-card-v2:hover {
-    transform: translateY(-4px);
-
-    background: rgba(255, 255, 255, 0.28);
-
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 24px 48px -12px rgba(0, 40, 110, 0.4);
-  }
-
-  .best-teacher-detail-button-v2:hover {
-    transform: translateY(-2px);
-
-    background: rgba(255, 255, 255, 0.28);
-
-    border-color: rgba(255, 255, 255, 0.6);
-  }
-
-  .best-teacher-modal-close-v2:hover {
-    background: rgba(255, 255, 255, 0.28);
-
-    transform: scale(1.05);
-  }
 }
 
 /* =========================================================
@@ -839,15 +640,12 @@
 
     width: 34px;
     height: 34px;
-  }
 
-  .best-teacher-zoom-v2 svg {
-    width: 17px;
-    height: 17px;
+    font-size: 13px;
   }
 
   .best-teacher-detail-button-v2 {
-    padding: 10px 19px;
+    padding: 10px 18px;
 
     font-size: 0.8rem;
   }
@@ -855,15 +653,15 @@
   .master-teacher-divider-v2 {
     gap: 10px;
 
-    margin: 28px auto 0;
+    margin: 26px auto 20px;
   }
 
   .master-teacher-divider-v2 span {
-    width: 32px;
+    width: 35px;
   }
 
-  .master-teacher-divider-v2 h3 {
-    font-size: 0.82rem;
+  .master-teacher-divider-v2 p {
+    font-size: 0.8rem;
   }
 
   .best-teacher-modal-content-v2 {
@@ -872,28 +670,14 @@
     border-radius: 19px;
   }
 
+  .best-teacher-modal-image-v2 {
+    border-radius: 12px;
+
+    max-width: calc(100vw - 48px);
+  }
+
   .best-teacher-modal-header-v2 span {
     font-size: 0.75rem;
-  }
-
-  .best-teacher-modal-image-v2 {
-    max-width: calc(100vw - 48px);
-
-    border-radius: 12px;
-  }
-}
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 375px) {
-  .best-teacher-card-v2 {
-    width: min(100%, 225px);
-  }
-
-  .best-teacher-modal-header-v2 span {
-    font-size: 0.7rem;
   }
 }
 
@@ -911,5 +695,193 @@
   .best-teacher-dialog-v2[open],
   .best-teacher-dialog-v2::backdrop {
     animation: none;
+  }
+}
+
+/* =========================================================
+   BEST TEACHER CAROUSEL — INDEPENDENT FROM MASTER TEACHER
+========================================================= */
+.best-teacher-highlight-v2 {
+  max-width: 420px;
+  min-width: 0;
+  gap: 12px;
+  text-align: center;
+}
+.best-teacher-heading-v2 h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.best-teacher-heading-v2 p,
+.best-teacher-hint-v2 {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.best-teacher-highlight-v2 .best-teacher-swiper-v2 {
+  width: 100%;
+  max-width: 344px;
+  min-width: 0;
+  margin: 0 auto;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.best-teacher-swiper-v2 .swiper-slide {
+  height: auto;
+  min-width: 0;
+}
+.best-teacher-slide-inner-v2 {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 8px 12px 16px;
+}
+.best-teacher-slide-inner-v2 .best-teacher-card-v2 {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 8px 20px rgba(0, 35, 95, 0.2);
+}
+.best-teacher-slide-inner-v2 .best-teacher-image-v2 {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.best-teacher-meta-v2 p {
+  margin: 0;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.best-teacher-meta-v2 span {
+  display: block;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.best-teacher-controls-v2 {
+  display: flex;
+  width: 100%;
+  max-width: 344px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.best-teacher-arrow-v2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 6px 18px rgba(0, 35, 95, 0.18);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.best-teacher-arrow-v2:active {
+  transform: scale(0.95);
+}
+.best-teacher-dots-v2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+}
+.best-teacher-dot-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 32px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.best-teacher-dot-v2 span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+}
+.best-teacher-dot-v2.is-active span {
+  width: 24px;
+  background: #fff;
+}
+.best-teacher-arrow-v2:focus-visible,
+.best-teacher-dot-v2:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.best-teacher-dialog-v2 {
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+}
+.best-teacher-modal-image-v2 {
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .best-teacher-arrow-v2:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+@media (max-width: 768px) {
+  .best-teacher-highlight-v2 .best-teacher-swiper-v2 {
+    max-width: 284px;
+  }
+  .best-teacher-slide-inner-v2 .best-teacher-card-v2 {
+    max-width: 250px;
+  }
+  .best-teacher-heading-v2 h3 {
+    font-size: 1.05rem;
+  }
+  .best-teacher-heading-v2 p,
+  .best-teacher-hint-v2 {
+    font-size: 0.76rem;
+  }
+  .best-teacher-controls-v2 {
+    gap: 4px;
+  }
+  .best-teacher-dot-v2 {
+    min-width: 18px;
+  }
+  .best-teacher-card-v2:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .best-teacher-arrow-v2,
+  .best-teacher-dot-v2 span {
+    transition: none;
   }
 }
