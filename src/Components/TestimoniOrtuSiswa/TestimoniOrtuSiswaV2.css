@@ -1,8 +1,4 @@
-/* =========================================================
-   TESTIMONI ORANG TUA & SISWA V2
-   Semua class dibuat khusus agar tidak bentrok
-========================================================= */
-
+/* Original section, typography and Liquid Glass card styles retained. */
 .ortu-testimoni-v2-section {
   position: relative;
 
@@ -24,8 +20,6 @@
     ),
     #ffffff;
 }
-
-/* background glow */
 
 .ortu-testimoni-v2-section::before {
   content: "";
@@ -67,10 +61,6 @@
   pointer-events: none;
 }
 
-/* =========================================================
-   CONTAINER
-========================================================= */
-
 .ortu-testimoni-v2-container {
   position: relative;
 
@@ -82,10 +72,6 @@
 
   margin: 0 auto;
 }
-
-/* =========================================================
-   HEADER
-========================================================= */
 
 .ortu-testimoni-v2-header {
   max-width: 720px;
@@ -152,22 +138,6 @@
   line-height: 1.8;
 }
 
-/* =========================================================
-   GRID
-========================================================= */
-
-.ortu-testimoni-v2-grid {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 24px;
-}
-
-/* =========================================================
-   LIQUID GLASS CARD
-========================================================= */
-
 .ortu-testimoni-v2-card {
   position: relative;
 
@@ -212,8 +182,6 @@
     box-shadow 0.3s ease;
 }
 
-/* cahaya atas */
-
 .ortu-testimoni-v2-card::before {
   content: "";
 
@@ -236,8 +204,6 @@
 
   pointer-events: none;
 }
-
-/* liquid reflection */
 
 .ortu-testimoni-v2-card::after {
   content: "";
@@ -278,10 +244,6 @@
     0 24px 50px -22px rgba(0, 123, 255, 0.28);
 }
 
-/* =========================================================
-   IMAGE
-========================================================= */
-
 .ortu-testimoni-v2-image-wrapper {
   position: relative;
 
@@ -317,10 +279,6 @@
   transform: scale(1.03);
 }
 
-/* =========================================================
-   OVERLAY
-========================================================= */
-
 .ortu-testimoni-v2-overlay {
   position: absolute;
 
@@ -339,10 +297,6 @@
 .ortu-testimoni-v2-card:hover .ortu-testimoni-v2-overlay {
   background: rgba(15, 23, 42, 0.16);
 }
-
-/* =========================================================
-   ZOOM BUTTON
-========================================================= */
 
 .ortu-testimoni-v2-zoom {
   display: flex;
@@ -384,10 +338,6 @@
 
   transform: translateY(0) scale(1);
 }
-
-/* =========================================================
-   INFO
-========================================================= */
 
 .ortu-testimoni-v2-info {
   position: relative;
@@ -441,10 +391,6 @@
   text-overflow: ellipsis;
 }
 
-/* =========================================================
-   GRADE GLASS
-========================================================= */
-
 .ortu-testimoni-v2-grade {
   flex-shrink: 0;
 
@@ -470,158 +416,11 @@
     0 6px 16px -10px rgba(0, 123, 255, 0.35);
 }
 
-/* =========================================================
-   LIGHTBOX
-========================================================= */
-
-.ortu-testimoni-v2-lightbox {
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 99999;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 24px;
-
-  background: rgba(15, 23, 42, 0.62);
-
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  backdrop-filter: blur(22px) saturate(140%);
-
-  animation: ortuTestimoniV2FadeIn 0.2s ease;
-}
-
-@keyframes ortuTestimoniV2FadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-/* =========================================================
-   LIGHTBOX CONTENT
-========================================================= */
-
-.ortu-testimoni-v2-lightbox-content {
-  display: flex;
-
-  width: auto;
-
-  max-width: 900px;
-
-  max-height: 90vh;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 8px;
-
-  border: 1px solid rgba(255, 255, 255, 0.28);
-
-  border-radius: 22px;
-
-  background: rgba(255, 255, 255, 0.14);
-
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 30px 80px rgba(0, 0, 0, 0.32);
-}
-
-.ortu-testimoni-v2-lightbox-image {
-  display: block;
-
-  max-width: 100%;
-
-  max-height: 88vh;
-
-  object-fit: contain;
-
-  border-radius: 15px;
-}
-
-/* =========================================================
-   CLOSE BUTTON
-========================================================= */
-
-.ortu-testimoni-v2-close {
-  position: fixed;
-
-  top: 24px;
-  right: 24px;
-
-  z-index: 100000;
-
-  display: flex;
-
-  width: 46px;
-  height: 46px;
-
-  align-items: center;
-
-  justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.4);
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.16);
-
-  color: #ffffff;
-
-  font-size: 22px;
-
-  cursor: pointer;
-
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 10px 30px rgba(0, 0, 0, 0.2);
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-.ortu-testimoni-v2-close:hover {
-  transform: scale(1.06);
-
-  background: rgba(255, 255, 255, 0.26);
-}
-
-/* =========================================================
-   TABLET
-========================================================= */
-
 @media only screen and (max-width: 1024px) {
   .ortu-testimoni-v2-section {
     padding: 60px 6%;
   }
-
-  .ortu-testimoni-v2-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 18px;
-  }
 }
-
-/* =========================================================
-   MOBILE
-========================================================= */
 
 @media only screen and (max-width: 896px) {
   .ortu-testimoni-v2-section {
@@ -652,12 +451,6 @@
     font-size: 13px;
 
     line-height: 1.7;
-  }
-
-  .ortu-testimoni-v2-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 12px;
   }
 
   .ortu-testimoni-v2-card {
@@ -703,33 +496,9 @@
 
     font-size: 18px;
   }
-
-  .ortu-testimoni-v2-lightbox {
-    padding: 12px;
-  }
-
-  .ortu-testimoni-v2-close {
-    top: 14px;
-    right: 14px;
-
-    width: 40px;
-    height: 40px;
-  }
-
-  .ortu-testimoni-v2-lightbox-image {
-    max-height: 88vh;
-  }
 }
 
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
 @media only screen and (max-width: 480px) {
-  .ortu-testimoni-v2-grid {
-    gap: 10px;
-  }
-
   .ortu-testimoni-v2-info {
     padding: 9px 5px 5px;
   }
@@ -742,144 +511,374 @@
     max-width: 80px;
   }
 }
-/* =========================================================
-   TESTIMONI V2 - LIQUID GLASS LOAD MORE
-   Tambahkan di akhir TestimoniOrtuSiswaV2.css
-========================================================= */
+
 #testimoni-ortu-siswa {
   scroll-margin-top: calc(var(--navbar-height, 80px) + 16px);
 }
-.ortu-testimoni-v2-pagination {
+
+/* Swiper layout and scoped Liquid Glass controls */
+.ortu-testimoni-v2-section .ortu-testimoni-v2-container {
+  min-width: 0;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-glass-wrapper {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px 4px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 123, 255, 0.12);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 20px 52px rgba(30, 64, 175, 0.07);
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-swiper {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 0 40px;
+}
+.ortu-testimoni-v2-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+.ortu-testimoni-v2-swiper .ortu-testimoni-v2-slide {
+  display: flex;
+  min-width: 0;
+  height: auto !important;
+  box-sizing: border-box;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 28px;
-  text-align: center;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  cursor: zoom-in;
 }
-.ortu-testimoni-v2-count {
-  margin: 0;
+.ortu-testimoni-v2-section .ortu-testimoni-v2-card:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: -3px;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-image-wrapper {
+  display: block;
+  flex-shrink: 0;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-image {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-overlay {
+  pointer-events: none;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+  background: rgba(0, 56, 125, 0.65);
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-info {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  box-sizing: border-box;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-student {
+  display: block;
+}
+.ortu-testimoni-v2-swiper .swiper-pagination {
+  bottom: 8px;
+}
+.ortu-testimoni-v2-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #007bff;
+  opacity: 0.25;
+}
+.ortu-testimoni-v2-swiper .swiper-pagination-bullet-active {
+  width: 8px;
+  height: 8px;
+  background: #007bff;
+  opacity: 1;
+}
+.ortu-testimoni-v2-swiper .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid #0756ad;
+  outline-offset: 3px;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.ortu-testimoni-v2-section .ortu-testimoni-v2-instruction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: #64748b;
   font-size: 13px;
   line-height: 1.5;
 }
-.ortu-testimoni-v2-count strong {
-  color: #075bb5;
-  font-weight: 700;
-}
-.ortu-testimoni-v2-actions {
+.ortu-testimoni-v2-section .ortu-testimoni-v2-autoplay {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-}
-.ortu-testimoni-v2-load-more {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  max-width: 100%;
-  padding: 12px 24px;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(0, 123, 255, 0.15);
+  border-radius: 50%;
+  background: rgba(0, 123, 255, 0.07);
+  color: #0756ad;
+  cursor: pointer;
+}
+.ortu-testimoni-v2-autoplay:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 3px;
+}
+.ortu-testimoni-v2-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 20px 0;
+}
+
+/* Native modal: round the actual displayed photo, not just its outer frame. */
+.ortu-testimoni-v2-dialog {
+  --testimoni-photo-radius: 20px;
+  position: fixed;
+  inset: 0;
+  width: min(780px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+  color: #fff;
+  box-sizing: border-box;
+}
+.ortu-testimoni-v2-dialog::backdrop {
+  background: rgba(5, 20, 45, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ortu-testimoni-v2-dialog[open] {
+  animation: ortuTestimoniV2Open 0.22s ease-out;
+}
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-content {
+  width: 100%;
+  padding: 12px;
   box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid rgba(0, 104, 218, 0.22);
-  border-radius: 999px;
-  background: rgba(226, 240, 255, 0.95);
-  color: #0755a4;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #203653, #0a1830);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -2px 4px rgba(0, 104, 218, 0.07),
-    0 6px 16px rgba(0, 88, 185, 0.12);
-  transition:
-    transform 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 28px 80px rgba(0, 0, 0, 0.4);
 }
-.ortu-testimoni-v2-load-more::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 16%;
-  right: 16%;
-  height: 1px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.95);
-  pointer-events: none;
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 14px;
 }
-.ortu-testimoni-v2-load-more svg {
-  flex-shrink: 0;
-  width: 19px;
-  height: 19px;
-  transition: transform 180ms ease;
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
-@media (hover: hover) and (pointer: fine) {
-  .ortu-testimoni-v2-load-more:hover {
-    transform: translateY(-2px);
-    background-color: #d6eaff;
-    border-color: rgba(0, 104, 218, 0.36);
-    box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.95),
-      0 9px 22px rgba(0, 88, 185, 0.17);
-  }
-  .ortu-testimoni-v2-load-more:hover svg {
-    transform: translateY(2px);
-  }
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-title h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
 }
-.ortu-testimoni-v2-load-more:active {
-  transform: scale(0.97);
-}
-.ortu-testimoni-v2-load-more:focus-visible,
-.ortu-testimoni-v2-show-less:focus-visible {
-  outline: 2px solid #007bff;
-  outline-offset: 4px;
-}
-.ortu-testimoni-v2-show-less {
-  border: 0;
-  background: transparent;
-  color: #0755a4;
-  min-height: 44px;
-  padding: 8px 12px;
-  font: inherit;
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-title p {
+  margin: 5px 0 0;
+  color: #e2e8f0;
   font-size: 13px;
-  font-weight: 600;
+}
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-title span {
+  display: block;
+  margin-top: 4px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .ortu-testimoni-v2-load-more {
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--testimoni-photo-radius);
+  background: transparent;
+}
+.ortu-testimoni-v2-dialog
+  .ortu-testimoni-v2-dialog-image-wrapper
+  img.ortu-testimoni-v2-dialog-image {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: min(72vh, 760px);
+  max-height: min(72dvh, 760px);
+  margin: 0;
+  object-fit: contain;
+  border-radius: var(--testimoni-photo-radius) !important;
+  -webkit-clip-path: inset(0 round var(--testimoni-photo-radius));
+  clip-path: inset(0 round var(--testimoni-photo-radius));
+}
+@keyframes ortuTestimoniV2Open {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
-@media (max-width: 767px) {
-  .ortu-testimoni-v2-pagination {
-    margin-top: 22px;
+@media (max-width: 1024px) {
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-card {
+    background: linear-gradient(145deg, #fff, #f0f7ff);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
-  .ortu-testimoni-v2-load-more {
-    padding: 12px 20px;
-    font-size: 13px;
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-card::after {
+    display: none;
+  }
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-zoom,
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-badge,
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-grade {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .ortu-testimoni-v2-dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (max-width: 896px) {
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-glass-wrapper {
+    padding: 6px 5px 2px;
+    border-radius: 20px;
+  }
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-swiper {
+    padding: 6px 0 34px;
+  }
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-zoom {
+    right: 8px;
+    bottom: 8px;
+    width: 32px;
+    height: 32px;
+  }
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-zoom svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-meta {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-parent {
+    max-width: 100%;
+  }
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-instruction {
+    font-size: 12px;
+  }
+  .ortu-testimoni-v2-dialog {
+    --testimoni-photo-radius: 14px;
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    border-radius: 20px;
+  }
+  .ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-content {
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-title h3 {
+    font-size: 14px;
+  }
+  .ortu-testimoni-v2-dialog .ortu-testimoni-v2-dialog-title p {
+    font-size: 12px;
+  }
+  .ortu-testimoni-v2-dialog
+    .ortu-testimoni-v2-dialog-image-wrapper
+    img.ortu-testimoni-v2-dialog-image {
+    max-height: 68vh;
+    max-height: 68dvh;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-card:hover,
+  .ortu-testimoni-v2-section
+    .ortu-testimoni-v2-card:hover
+    .ortu-testimoni-v2-image {
+    transform: none;
+  }
+  .ortu-testimoni-v2-section
+    .ortu-testimoni-v2-card:hover
+    .ortu-testimoni-v2-overlay {
+    background: transparent;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ortu-testimoni-v2-load-more,
-  .ortu-testimoni-v2-load-more svg {
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-card,
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-image,
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-overlay,
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-zoom {
     transition: none;
   }
-  .ortu-testimoni-v2-load-more:hover,
-  .ortu-testimoni-v2-load-more:active,
-  .ortu-testimoni-v2-load-more:hover svg {
+  .ortu-testimoni-v2-section .ortu-testimoni-v2-card:hover,
+  .ortu-testimoni-v2-section
+    .ortu-testimoni-v2-card:hover
+    .ortu-testimoni-v2-image {
     transform: none;
+  }
+  .ortu-testimoni-v2-dialog[open] {
+    animation: none;
   }
 }

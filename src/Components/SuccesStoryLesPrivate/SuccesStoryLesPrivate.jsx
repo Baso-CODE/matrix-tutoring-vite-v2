@@ -1,119 +1,143 @@
-import { ChevronDown, ChevronUp, X, ZoomIn } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Pause, Play, X, ZoomIn } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+
+import { A11y, Autoplay, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+
+import "swiper/css";
+import "swiper/css/pagination";
+
 import { successStoryDummy } from "../../helper/DummyData/successStory.data";
 import "./SuccessStoryLesPrivate.css";
-
-/* =========================================================
-   RESPONSIVE CONFIGURATION
-========================================================= */
-
-const MOBILE_QUERY = "(max-width: 1024px)";
-
-const getBatchSize = () => {
-  if (typeof window === "undefined") return 8;
-
-  return window.matchMedia(MOBILE_QUERY).matches ? 8 : 9;
-};
 
 /* =========================================================
    SUCCESS STORY COMPONENT
 ========================================================= */
 
 const SuccessStoryLesPrivate = ({ location }) => {
-  const sectionRef = useRef(null);
+  const dialogRef = useRef(null);
+  const triggerRef = useRef(null);
+  const dialogId = useId();
 
+  const pointerRef = useRef({
+    x: 0,
+    y: 0,
+    moved: false,
+  });
+
+  const [swiper, setSwiper] = useState(null);
   const [selectedStory, setSelectedStory] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [canSlide, setCanSlide] = useState(false);
 
-  const [batchSize, setBatchSize] = useState(getBatchSize);
+  const [reducedMotion, setReducedMotion] = useState(() => {
+    if (typeof window === "undefined") return false;
 
-  const [visiblePages, setVisiblePages] = useState(1);
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
 
   const totalItems = successStoryDummy.length;
-
-  const visibleCount = Math.min(visiblePages * batchSize, totalItems);
-
-  const visibleStories = successStoryDummy.slice(0, visibleCount);
-
-  const remainingItems = totalItems - visibleCount;
-
-  const hasMore = visibleCount < totalItems;
-
-  const canShowLess = visiblePages > 1;
+  const isModalOpen = selectedStory !== null;
 
   /* =======================================================
-     RESPONSIVE LISTENER
+     REDUCED MOTION
   ======================================================= */
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(MOBILE_QUERY);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const handleMediaChange = () => {
-      setBatchSize(mediaQuery.matches ? 8 : 9);
+    const handleChange = () => {
+      setReducedMotion(media.matches);
     };
 
-    handleMediaChange();
+    handleChange();
 
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener("change", handleMediaChange);
+    if (media.addEventListener) {
+      media.addEventListener("change", handleChange);
 
       return () => {
-        mediaQuery.removeEventListener("change", handleMediaChange);
+        media.removeEventListener("change", handleChange);
       };
     }
 
-    // Fallback Safari versi lama.
-    mediaQuery.addListener(handleMediaChange);
+    media.addListener(handleChange);
 
     return () => {
-      mediaQuery.removeListener(handleMediaChange);
+      media.removeListener(handleChange);
     };
   }, []);
 
   /* =======================================================
-     LIGHTBOX
+     LIGHTBOX CONTROL
+  ======================================================= */
+
+  const openStory = (story, trigger) => {
+    const dialog = dialogRef.current;
+
+    if (!dialog || dialog.open) return;
+
+    triggerRef.current = trigger;
+
+    swiper?.autoplay?.stop();
+
+    setSelectedStory(story);
+
+    dialog.showModal();
+  };
+
+  const closeStory = () => {
+    dialogRef.current?.close();
+  };
+
+  const handleDialogClose = () => {
+    setSelectedStory(null);
+
+    triggerRef.current?.focus({
+      preventScroll: true,
+    });
+  };
+
+  /* =======================================================
+     AUTOPLAY CONTROL
   ======================================================= */
 
   useEffect(() => {
-    if (!selectedStory) return;
+    if (!swiper || swiper.destroyed) return;
 
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setSelectedStory(null);
-      }
-    };
+    if (isModalOpen || isPaused || isHovered || reducedMotion || !canSlide) {
+      swiper.autoplay?.stop();
+    } else if (!swiper.autoplay?.running) {
+      swiper.autoplay?.start();
+    }
+  }, [swiper, isModalOpen, isPaused, isHovered, reducedMotion, canSlide]);
+
+  /* =======================================================
+     BACKGROUND SCROLL LOCK
+  ======================================================= */
+
+  useEffect(() => {
+    if (!isModalOpen) return;
 
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
 
-    window.addEventListener("keydown", handleKeyDown);
-
     return () => {
       document.body.style.overflow = previousOverflow;
-
-      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedStory]);
+  }, [isModalOpen]);
 
   /* =======================================================
-     LOAD MORE HANDLER
+     DYNAMIC IMAGE ALT TEXT
   ======================================================= */
 
-  const handleLoadMore = () => {
-    setVisiblePages((previous) => previous + 1);
-  };
-
-  const handleShowLess = () => {
-    setVisiblePages(1);
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    sectionRef.current?.scrollIntoView({
-      behavior: reducedMotion ? "instant" : "smooth",
-      block: "start",
-    });
+  const getImageAlt = (story) => {
+    return `Success Story siswa${
+      story.name ? ` ${story.name}` : ""
+    } - Matrix Tutoring ${
+      location?.trim() ? `di ${location.trim()}` : "di Indonesia"
+    }`;
   };
 
   /* =======================================================
@@ -122,8 +146,10 @@ const SuccessStoryLesPrivate = ({ location }) => {
 
   return (
     <>
-      <section ref={sectionRef} className="container-all success-story-section">
+      <section className="container-all success-story-section">
         <div className="success-story-container">
+          {/* HEADER */}
+
           <h2>Success Story</h2>
 
           <p className="success-story-description">
@@ -131,97 +157,173 @@ const SuccessStoryLesPrivate = ({ location }) => {
             berikut:
           </p>
 
-          {/* SUCCESS STORY GRID */}
-          <div className="success-story-content">
-            {visibleStories.map((data, index) => (
-              <button
-                type="button"
-                className="success-story-item"
-                key={data.id ?? index}
-                onClick={() => setSelectedStory(data)}
-                aria-label={`Lihat Success Story ${
-                  data.name || `siswa ${index + 1}`
-                }`}>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={data.link_image}
-                  alt={`Success Story siswa ${
-                    data.name || ""
-                  } - Matrix Tutoring ${
-                    location ? `di ${location}` : "Indonesia"
-                  }`}
-                />
+          {/* =============================================
+              LIQUID GLASS SWIPER
+          ============================================== */}
 
-                <span className="success-story-zoom" aria-hidden="true">
-                  <ZoomIn />
-                </span>
-              </button>
-            ))}
-          </div>
+          {totalItems > 0 && (
+            <div
+              className="success-story-glass-wrapper"
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") {
+                  setIsHovered(true);
+                }
+              }}
+              onPointerLeave={() => {
+                setIsHovered(false);
+              }}>
+              <Swiper
+                onSwiper={(instance) => {
+                  setSwiper(instance);
+                  setCanSlide(!instance.isLocked);
+
+                  if (reducedMotion || instance.isLocked) {
+                    instance.autoplay?.stop();
+                  }
+                }}
+                onLock={() => setCanSlide(false)}
+                onUnlock={() => setCanSlide(true)}
+                modules={[Autoplay, Pagination, A11y]}
+                slidesPerView={2}
+                spaceBetween={10}
+                speed={reducedMotion ? 0 : 550}
+                rewind={totalItems > 1}
+                watchOverflow={true}
+                preventClicks={true}
+                preventClicksPropagation={true}
+                grabCursor={true}
+                pagination={{
+                  clickable: true,
+                  dynamicBullets: true,
+                  dynamicMainBullets: 3,
+                }}
+                autoplay={{
+                  delay: 2800,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: false,
+                }}
+                breakpoints={{
+                  0: {
+                    slidesPerView: 2,
+                    spaceBetween: 10,
+                  },
+                  480: {
+                    slidesPerView: 2,
+                    spaceBetween: 12,
+                  },
+                  768: {
+                    slidesPerView: 2,
+                    spaceBetween: 18,
+                  },
+                  1025: {
+                    slidesPerView: 3,
+                    spaceBetween: 22,
+                  },
+                }}
+                className="success-story-swiper">
+                {successStoryDummy.map((data, index) => (
+                  <SwiperSlide
+                    key={data.id ?? index}
+                    className="success-story-slide">
+                    {/* CLICKABLE LIQUID GLASS CARD */}
+
+                    <button
+                      type="button"
+                      className="success-story-item"
+                      aria-label={`Perbesar Success Story ${
+                        data.name || `siswa ${index + 1}`
+                      }`}
+                      aria-haspopup="dialog"
+                      aria-controls={dialogId}
+                      onPointerDown={(event) => {
+                        pointerRef.current = {
+                          x: event.clientX,
+                          y: event.clientY,
+                          moved: false,
+                        };
+                      }}
+                      onPointerMove={(event) => {
+                        const distance = Math.hypot(
+                          event.clientX - pointerRef.current.x,
+                          event.clientY - pointerRef.current.y,
+                        );
+
+                        if (distance > 8) {
+                          pointerRef.current.moved = true;
+                        }
+                      }}
+                      onPointerCancel={() => {
+                        pointerRef.current.moved = true;
+                      }}
+                      onClick={(event) => {
+                        if (event.defaultPrevented) return;
+
+                        // Mencegah popup terbuka ketika swipe.
+                        if (event.detail !== 0 && pointerRef.current.moved) {
+                          return;
+                        }
+
+                        openStory(data, event.currentTarget);
+                      }}>
+                      <span className="success-story-image-wrapper">
+                        <img
+                          src={data.link_image}
+                          alt={getImageAlt(data)}
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                        />
+                      </span>
+
+                      {/* ZOOM INDICATOR */}
+
+                      <span className="success-story-zoom" aria-hidden="true">
+                        <ZoomIn />
+                      </span>
+                    </button>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
+          )}
 
           {/* EMPTY STATE */}
+
           {totalItems === 0 && (
             <p className="success-story-empty">
               Belum ada Success Story yang tersedia.
             </p>
           )}
 
-          {/* LOAD MORE CONTROLS */}
-          {totalItems > 0 && (
-            <div className="success-story-load-more-wrapper">
-              {/* COUNTER */}
-              <p className="success-story-counter" aria-live="polite">
-                Menampilkan <strong>{visibleCount}</strong> dari{" "}
-                <strong>{totalItems}</strong> Success Story
-              </p>
+          {/* =============================================
+              CAROUSEL CONTROLS
+          ============================================== */}
 
-              {/* PROGRESS BAR */}
-              <div
-                className="success-story-progress"
-                role="progressbar"
-                aria-label="Success Story ditampilkan"
-                aria-valuemin={0}
-                aria-valuemax={totalItems}
-                aria-valuenow={visibleCount}>
-                <span
-                  className="success-story-progress-fill"
-                  style={{
-                    width: `${(visibleCount / totalItems) * 100}%`,
-                  }}
-                />
+          {totalItems > 0 && (
+            <div className="success-story-controls">
+              <div className="success-story-instruction">
+                <ZoomIn aria-hidden="true" />
+
+                <span>Klik gambar untuk memperbesar</span>
               </div>
 
-              {/* LIQUID GLASS LOAD MORE BUTTON */}
-              {hasMore && (
+              {canSlide && !reducedMotion && (
                 <button
                   type="button"
-                  className="success-story-load-more"
-                  onClick={handleLoadMore}>
-                  <span className="success-story-load-more-text">
-                    Lihat Success Story Lainnya
-                  </span>
-
-                  <span className="success-story-load-more-count">
-                    +{Math.min(batchSize, remainingItems)}
-                  </span>
-
-                  <ChevronDown
-                    className="success-story-load-more-icon"
-                    aria-hidden="true"
-                  />
-                </button>
-              )}
-
-              {/* SHOW LESS BUTTON */}
-              {canShowLess && (
-                <button
-                  type="button"
-                  className="success-story-show-less"
-                  onClick={handleShowLess}>
-                  <ChevronUp aria-hidden="true" />
-
-                  <span>Tampilkan Lebih Sedikit</span>
+                  className="success-story-autoplay-button"
+                  aria-label={
+                    isPaused
+                      ? "Jalankan autoplay Success Story"
+                      : "Jeda autoplay Success Story"
+                  }
+                  onClick={() => {
+                    setIsPaused((previous) => !previous);
+                  }}>
+                  {isPaused ? (
+                    <Play aria-hidden="true" />
+                  ) : (
+                    <Pause aria-hidden="true" />
+                  )}
                 </button>
               )}
             </div>
@@ -229,37 +331,55 @@ const SuccessStoryLesPrivate = ({ location }) => {
         </div>
       </section>
 
-      {/* SUCCESS STORY LIGHTBOX */}
-      {selectedStory && (
-        <div
-          className="success-story-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Success Story ${
-            selectedStory.name || "Matrix Tutoring"
-          }`}
-          onClick={() => setSelectedStory(null)}>
-          <button
-            type="button"
-            className="success-story-modal-close"
-            onClick={() => setSelectedStory(null)}
-            aria-label="Tutup Success Story">
-            <X />
-          </button>
+      {/* ===================================================
+          SUCCESS STORY LIQUID GLASS POPUP
+      ==================================================== */}
 
-          <div
-            className="success-story-modal-content"
-            onClick={(event) => event.stopPropagation()}>
-            <img
-              src={selectedStory.link_image}
-              alt={`Success Story siswa ${
-                selectedStory.name || ""
-              } - Matrix Tutoring ${location ? `di ${location}` : "Indonesia"}`}
-              className="success-story-modal-image"
-            />
+      <dialog
+        ref={dialogRef}
+        id={dialogId}
+        className="success-story-dialog"
+        aria-label={`Success Story ${selectedStory?.name || "Matrix Tutoring"}`}
+        onClose={handleDialogClose}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeStory();
+          }
+        }}>
+        <div className="success-story-dialog-content">
+          {/* POPUP HEADER */}
+
+          <div className="success-story-dialog-header">
+            <div className="success-story-dialog-title">
+              <h3>Success Story</h3>
+
+              <p>{selectedStory?.name || "Matrix Tutoring"}</p>
+            </div>
+
+            <button
+              type="button"
+              className="success-story-dialog-close"
+              onClick={closeStory}
+              aria-label="Tutup Success Story">
+              <X aria-hidden="true" />
+            </button>
           </div>
+
+          {/* FULL SIZE IMAGE */}
+
+          {selectedStory && (
+            <div className="success-story-dialog-image-wrapper">
+              <img
+                src={selectedStory.link_image}
+                alt={getImageAlt(selectedStory)}
+                loading="eager"
+                decoding="async"
+                className="success-story-dialog-image"
+              />
+            </div>
+          )}
         </div>
-      )}
+      </dialog>
     </>
   );
 };

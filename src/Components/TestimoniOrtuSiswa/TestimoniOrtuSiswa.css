@@ -1,97 +1,571 @@
+/* SECTION & HEADER — scoped to this testimonial section */
 .testimonial-slider-ortu-siswa-container {
   position: relative;
   isolation: isolate;
-  margin-top: 8vh;
-  margin-bottom: 5vh;
+  width: 100%;
+  min-width: 0;
+  margin: 8vh auto 5vh;
   text-align: center;
+  font-family: "Poppins", sans-serif;
 }
-
-.testimonial-slider-ortu-siswa-container::before {
-  content: "";
-  position: absolute;
-  top: -30px;
-  left: 5%;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: rgba(0, 123, 255, 0.08);
-  filter: blur(45px);
-  z-index: -1;
-  pointer-events: none;
-}
-
+.testimonial-slider-ortu-siswa-container::before,
 .testimonial-slider-ortu-siswa-container::after {
   content: "";
   position: absolute;
-  right: 5%;
-  bottom: -20px;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: rgba(77, 163, 255, 0.08);
-  filter: blur(42px);
   z-index: -1;
+  width: 280px;
+  max-width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 123, 255, 0.09), transparent 70%);
   pointer-events: none;
 }
-
-.title-testimonial-orang-tua-siswa {
-  margin: 0 0 16px;
+.testimonial-slider-ortu-siswa-container::before {
+  top: -30px;
+  left: 5%;
+}
+.testimonial-slider-ortu-siswa-container::after {
+  bottom: -20px;
+  right: 5%;
+}
+.testimonial-slider-ortu-siswa-container .title-testimonial-orang-tua-siswa {
+  margin: 0 0 12px;
   color: #007bff;
   font-family: "Poppins", sans-serif;
   font-size: 1.7rem;
   font-weight: 800;
+  line-height: 1.35;
   text-align: center;
   text-transform: uppercase;
 }
-
-.success-story-description {
+.testimonial-slider-ortu-siswa-container .ortu-siswa-section-description {
   max-width: 850px;
   margin: 0 auto 24px;
-  color: #667085;
+  color: #64748b;
   font-family: "Poppins", sans-serif;
   font-size: 0.9rem;
+  font-weight: 400;
   line-height: 1.7;
   text-align: center;
 }
-
-.testimonial-slider-ortu-siswa-container .swiper {
-  padding-top: 12px;
-  padding-bottom: 4rem;
+/* LIGHTWEIGHT GLASS CAROUSEL */
+.ortu-siswa-swiper-wrapper {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(0, 123, 255, 0.12);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 44px -26px rgba(30, 64, 175, 0.18);
 }
-
-.testimonial-slider-ortu-siswa-container .swiper-slide {
+.testimonial-slider-ortu-siswa-container .ortu-siswa-testimonial-swiper {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0 42px;
+  box-sizing: border-box;
+  touch-action: pan-y pinch-zoom;
+}
+.ortu-siswa-testimonial-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+.ortu-siswa-testimonial-swiper .ortu-siswa-testimonial-slide {
   display: flex;
   height: auto !important;
+  min-width: 0;
+  box-sizing: border-box;
 }
-
-.testimonial-image {
+.ortu-siswa-clickable-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border-radius: 24px;
+  cursor: zoom-in;
+}
+.ortu-siswa-clickable-card .testimonial-card-ortu-siswa {
+  flex: 1;
+  height: auto;
+  margin: 0;
+  padding-bottom: 62px;
+  cursor: zoom-in;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 14px 30px -22px rgba(0, 73, 155, 0.3);
+  transition: border-color 0.2s ease;
+  transform: none !important;
+}
+/* Retain the existing glass gradients without repeatedly blurring moving slides. */
+.ortu-siswa-clickable-card .testimonial-card-ortu-siswa,
+.ortu-siswa-clickable-card .ortu-siswa-avatar-container,
+.ortu-siswa-clickable-card .rating-stars-fixed,
+.ortu-siswa-clickable-card .quote-bubble {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ortu-siswa-clickable-card .testimonial-card-ortu-siswa::after {
+  display: none;
+}
+.ortu-siswa-clickable-card .ortu-siswa-avatar-container {
+  transform: none !important;
+}
+.ortu-siswa-clickable-card .foto-ortu-siswa {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ortu-siswa-clickable-card .quote-bubble {
+  pointer-events: none;
+}
+/* Real button only occupies the zoom icon, not the whole swipe surface. */
+.ortu-siswa-clickable-card .ortu-siswa-card-trigger {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: #1968b5;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 6px 14px -8px rgba(0, 86, 179, 0.4);
+  cursor: zoom-in;
+  appearance: none;
+  transition: background 0.2s ease;
+}
+.ortu-siswa-card-trigger svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.ortu-siswa-card-trigger:hover {
+  background: #007bff;
+}
+.ortu-siswa-card-trigger:focus-visible,
+.ortu-siswa-autoplay-button:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 3px;
+}
+.ortu-siswa-clickable-card:focus-within {
+  outline: 2px solid #007bff;
+  outline-offset: -2px;
+}
+/* DYNAMIC BULLETS */
+.ortu-siswa-testimonial-swiper .swiper-pagination {
+  bottom: 9px;
+}
+.ortu-siswa-testimonial-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #007bff;
+  opacity: 0.25;
+}
+.ortu-siswa-testimonial-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+.ortu-siswa-testimonial-swiper .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid #0756ad;
+  outline-offset: 3px;
+}
+.ortu-siswa-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.ortu-siswa-carousel-instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #64748b;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.ortu-siswa-carousel-instruction svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.ortu-siswa-autoplay-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(0, 123, 255, 0.15);
+  border-radius: 50%;
+  background: rgba(0, 123, 255, 0.07);
+  color: #0756ad;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.ortu-siswa-autoplay-button:hover {
+  background: rgba(0, 123, 255, 0.14);
+}
+.ortu-siswa-autoplay-button svg {
+  width: 15px;
+  height: 15px;
+}
+/* POPUP — fixed rounded shell, scroll only the inner testimonial */
+.ortu-siswa-testimonial-dialog {
+  --ortu-popup-photo-radius: 20px;
+  --ortu-popup-card-radius: 22px;
+  --ortu-popup-radius: 28px;
+  position: fixed;
+  inset: 0;
+  width: min(760px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--ortu-popup-radius);
+  background: transparent;
+  box-sizing: border-box;
+}
+.ortu-siswa-testimonial-dialog:not([open]) {
+  display: none;
+}
+.ortu-siswa-testimonial-dialog[open] {
+  animation: ortuSiswaDialogIn 0.25s ease-out;
+}
+.ortu-siswa-testimonial-dialog::backdrop {
+  background: rgba(5, 20, 45, 0.85);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ortu-siswa-dialog-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--ortu-popup-radius);
+  background: linear-gradient(145deg, #1f3453, #0a1830);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 28px 80px rgba(0, 0, 0, 0.4);
+}
+.ortu-siswa-dialog-header {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 4px 14px;
+  background: transparent;
+}
+.ortu-siswa-dialog-title {
+  min-width: 0;
+  text-align: left;
+  font-family: "Poppins", sans-serif;
+}
+.ortu-siswa-dialog-title h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.ortu-siswa-dialog-title p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+.ortu-siswa-dialog-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.ortu-siswa-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.ortu-siswa-dialog-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.ortu-siswa-dialog-close svg {
+  width: 22px;
+  height: 22px;
+}
+/* Clip the whole scroll surface, including the quote decoration and scrollbar. */
+.ortu-siswa-dialog-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a8c4e0 transparent;
+  border-radius: var(--ortu-popup-card-radius);
+  background: #f5f9ff;
+  -webkit-clip-path: inset(0 round var(--ortu-popup-card-radius));
+  clip-path: inset(0 round var(--ortu-popup-card-radius));
+}
+.ortu-siswa-dialog-card .testimonial-card-ortu-siswa {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--ortu-popup-card-radius) !important;
+  background: linear-gradient(145deg, #fff, #eef6ff);
+  -webkit-clip-path: inset(0 round var(--ortu-popup-card-radius));
+  clip-path: inset(0 round var(--ortu-popup-card-radius));
+  transform: none !important;
+  box-shadow: none;
+  transition: none;
+}
+.ortu-siswa-dialog-card .testimonial-card-ortu-siswa,
+.ortu-siswa-dialog-card .quote-bubble,
+.ortu-siswa-dialog-card .rating-stars-fixed,
+.ortu-siswa-dialog-card .ortu-siswa-avatar-container {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ortu-siswa-dialog-card .testimonial-card-ortu-siswa::after {
+  display: none;
+}
+/* Keep the quote fully within the popup card (no protruding top corner). */
+.ortu-siswa-dialog-card .quote-bubble {
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+.ortu-siswa-dialog-card .quote-bubble-inner {
+  font-size: 48px;
+}
+.ortu-siswa-dialog-card .card-header-ortu-siswa {
+  margin-bottom: 16px;
+  padding-top: 24px;
+}
+.ortu-siswa-dialog-card .ortu-siswa-info {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ortu-siswa-dialog-card .ortu-siswa-avatar-container {
+  display: block;
+  width: fit-content;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--ortu-popup-photo-radius) !important;
+  background: transparent;
+  transform: none !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+.ortu-siswa-dialog-card .ortu-siswa-avatar-container img.foto-ortu-siswa {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: min(42vh, 320px);
+  max-height: min(42dvh, 320px);
+  margin: 0;
+  object-fit: contain;
+  border-radius: var(--ortu-popup-photo-radius) !important;
+  -webkit-clip-path: inset(0 round var(--ortu-popup-photo-radius));
+  clip-path: inset(0 round var(--ortu-popup-photo-radius));
+}
+.ortu-siswa-dialog-card .ortu-siswa-name {
+  font-size: 1.2rem;
+}
+.ortu-siswa-dialog-card .ortu-siswa-relation {
+  font-size: 0.9rem;
+}
+.ortu-siswa-dialog-card .ortu-siswa-description {
   display: block;
   width: 100%;
   height: auto;
+  max-height: none;
+  overflow: visible;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  user-select: text;
 }
-
+@keyframes ortuSiswaDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* DARK MODE — preserve the original light card while keeping header readable. */
+.dark
+  .testimonial-slider-ortu-siswa-container
+  .title-testimonial-orang-tua-siswa {
+  color: #60a5fa;
+}
+.dark .testimonial-slider-ortu-siswa-container .ortu-siswa-section-description {
+  color: #cbd5e1;
+}
+.dark .ortu-siswa-swiper-wrapper {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.dark .ortu-siswa-carousel-instruction {
+  color: #94a3b8;
+}
+/* MOBILE */
 @media (max-width: 768px) {
   .testimonial-slider-ortu-siswa-container {
-    margin-top: 6vh;
-    margin-bottom: 4vh;
+    margin: 6vh auto 4vh;
   }
-
-  .title-testimonial-orang-tua-siswa {
+  .testimonial-slider-ortu-siswa-container .title-testimonial-orang-tua-siswa {
     font-size: 1.35rem;
   }
-
-  .success-story-description {
+  .testimonial-slider-ortu-siswa-container .ortu-siswa-section-description {
     font-size: 0.86rem;
+    margin-bottom: 20px;
   }
-
-  .testimonial-image {
-    width: 100%;
-    height: auto;
+  .ortu-siswa-swiper-wrapper {
+    padding: 6px 5px 2px;
+    border-radius: 20px;
+  }
+  .testimonial-slider-ortu-siswa-container .ortu-siswa-testimonial-swiper {
+    padding: 8px 0 34px;
+  }
+  .ortu-siswa-clickable-card {
+    border-radius: 22px;
+  }
+  .ortu-siswa-clickable-card .testimonial-card-ortu-siswa {
+    padding-bottom: 54px;
+  }
+  .ortu-siswa-clickable-card .ortu-siswa-card-trigger {
+    width: 36px;
+    height: 36px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .ortu-siswa-carousel-controls {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ortu-siswa-carousel-instruction {
+    font-size: 0.72rem;
+  }
+  .ortu-siswa-testimonial-dialog {
+    --ortu-popup-photo-radius: 14px;
+    --ortu-popup-card-radius: 16px;
+    --ortu-popup-radius: 20px;
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+  }
+  .ortu-siswa-testimonial-dialog::backdrop {
+    background: rgba(5, 20, 45, 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .ortu-siswa-dialog-content {
+    padding: 8px;
+  }
+  .ortu-siswa-dialog-header {
+    padding: 4px 4px 10px;
+  }
+  .ortu-siswa-dialog-title h3 {
+    font-size: 0.9rem;
+  }
+  .ortu-siswa-dialog-title p {
+    font-size: 0.72rem;
+  }
+  .ortu-siswa-dialog-close {
+    width: 40px;
+    height: 40px;
+  }
+  .ortu-siswa-dialog-close svg {
+    width: 20px;
+    height: 20px;
+  }
+  .ortu-siswa-dialog-card .testimonial-card-ortu-siswa {
+    padding: 22px 16px;
+  }
+  .ortu-siswa-dialog-card .quote-bubble {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+  }
+  .ortu-siswa-dialog-card .quote-bubble-inner {
+    font-size: 40px;
+  }
+  .ortu-siswa-dialog-card .ortu-siswa-avatar-container img.foto-ortu-siswa {
+    max-height: min(36vh, 240px);
+    max-height: min(36dvh, 240px);
+  }
+  .ortu-siswa-dialog-card .ortu-siswa-name {
+    font-size: 1.05rem;
+  }
+  .ortu-siswa-dialog-card .ortu-siswa-relation {
+    font-size: 0.82rem;
+  }
+  .ortu-siswa-dialog-card .ortu-siswa-description {
+    font-size: 0.86rem;
+    line-height: 1.75;
   }
 }
-
-@media (min-width: 1024px) {
-  .testimonial-slider-ortu-siswa-container {
-    font-size: 1rem;
+@media (prefers-reduced-motion: reduce) {
+  .ortu-siswa-testimonial-dialog[open] {
+    animation: none;
+  }
+  .ortu-siswa-clickable-card .testimonial-card-ortu-siswa,
+  .ortu-siswa-card-trigger,
+  .ortu-siswa-autoplay-button,
+  .ortu-siswa-dialog-close {
+    transition: none;
   }
 }

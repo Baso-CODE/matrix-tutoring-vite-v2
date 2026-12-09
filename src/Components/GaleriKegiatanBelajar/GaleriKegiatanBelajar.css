@@ -1,171 +1,1195 @@
-.galeri-container {
-  font-family: sans-serif;
-  overflow: hidden;
+/* =========================================================
+   GALERI KEGIATAN BELAJAR
+========================================================= */
+
+.galeri-kegiatan-section {
+  position: relative;
+  min-width: 0;
 }
 
-.main-title-galeri-belajar {
-  margin-bottom: 18px;
+.galeri-kegiatan-section .galeri-container {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding-top: 30px;
+  padding-bottom: 30px;
+
+  box-sizing: border-box;
+
+  font-family: "Poppins", sans-serif;
+}
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.galeri-kegiatan-section .galeri-kegiatan-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.galeri-kegiatan-section .main-title-galeri-belajar {
+  margin: 0;
+
   color: #333333;
+
   font-family: "Poppins", sans-serif;
   font-size: 1.7rem;
   font-weight: 800;
+  line-height: 1.4;
+
   text-align: center;
   text-transform: uppercase;
 }
 
-.galeri-container .mySwiper {
-  margin: 0 auto;
-  padding-top: 10px;
-  padding-bottom: 34px;
+/* =========================================================
+   OUTER LIQUID GLASS
+========================================================= */
+
+.galeri-kegiatan-section .galeri-kegiatan-glass-wrapper {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 12px 4px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(0, 123, 255, 0.1);
+  border-radius: 30px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(235, 245, 255, 0.25)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset -1px 0 0 rgba(255, 255, 255, 0.25),
+    0 20px 48px -28px rgba(0, 73, 155, 0.25);
 }
 
-.galeri-container .mySwiper .swiper-wrapper {
+.galeri-kegiatan-section .galeri-kegiatan-glass-wrapper::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 8%;
+  right: 8%;
+
+  height: 1px;
+
+  z-index: 5;
+
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   SWIPER
+========================================================= */
+
+.galeri-kegiatan-section .galeri-kegiatan-swiper {
+  width: 100%;
+  min-width: 0;
+
+  padding: 4px 0 12px;
+
+  box-sizing: border-box;
+}
+
+.galeri-kegiatan-section .galeri-kegiatan-swiper .swiper-wrapper {
   align-items: stretch;
 }
 
-.galeri-container .mySwiper .swiper-slide {
+.galeri-kegiatan-section .galeri-kegiatan-swiper .galeri-kegiatan-slide {
   display: flex;
+
   height: auto !important;
+  min-width: 0;
+
+  box-sizing: border-box;
 }
 
-.galeri-card {
+/* =========================================================
+   LIQUID GLASS GALLERY CARD
+========================================================= */
+
+.galeri-kegiatan-section .galeri-card {
   position: relative;
+  isolation: isolate;
+
   display: flex;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
   flex-direction: column;
-  box-sizing: border-box;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
   padding: 20px;
+
+  box-sizing: border-box;
+
   overflow: hidden;
-  border-radius: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 24px;
+
+  background-color: #064a9e;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 22px -16px rgba(0, 52, 130, 0.3);
 }
 
-.star-icon {
+/* =========================================================
+   GLASS OVERLAY
+   Menggunakan gradient tanpa backdrop blur bertumpuk.
+========================================================= */
+
+.galeri-kegiatan-section .galeri-glass-overlay {
   position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(0, 24, 70, 0.08)
+  );
+
+  pointer-events: none;
+}
+
+.galeri-kegiatan-section .galeri-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 10%;
+  right: 10%;
+
+  height: 1px;
+
+  z-index: 5;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   SHOOTING STAR
+========================================================= */
+
+.galeri-kegiatan-section .star-icon {
+  position: absolute;
+
   top: 0;
   right: 0;
+
   z-index: 10;
+
   width: 111px;
   height: auto;
+
   transform: translate(20%, -20%) rotate(25deg);
+
+  pointer-events: none;
+  user-select: none;
 }
 
-.card-title-container {
+/* =========================================================
+   CARD TITLE
+========================================================= */
+
+.galeri-kegiatan-section .card-title-container {
   position: relative;
+
   z-index: 2;
+
+  flex-shrink: 0;
+
   margin-bottom: 15px;
-  padding: 8px;
-  border-radius: 10px;
-  background: #007bff;
-  color: #ffffff;
+  padding: 10px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(0, 123, 255, 0.95),
+    rgba(0, 123, 255, 0.75)
+  );
+
   text-align: center;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 16px rgba(0, 52, 130, 0.14);
 }
 
-.card-title-galeri-kegiatan {
+.galeri-kegiatan-section .card-title-galeri-kegiatan {
   margin: 0;
+
   color: #ffffff;
+
   font-family: "Poppins", sans-serif;
   font-size: 1.2rem;
   font-weight: 600;
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  flex: 1;
-}
-
-.image-item {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.image-box {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.image-box img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.image-tag {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 5;
-  padding: 4px 8px;
-  border-radius: 5px;
-  background: #007bff;
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.image-caption-galeri-kegiatan {
-  margin: 6px 0 0;
-  color: #f4f4f4;
-  font-family: "Poppins", sans-serif;
-  font-size: 0.7rem;
   line-height: 1.4;
 }
 
-.galeri-container .swiper-scrollbar {
-  bottom: 0 !important;
-  height: 6px;
-  border-radius: 10px;
-  background: #e0e0e0;
+/* =========================================================
+   GALLERY GRID 2 X 2
+========================================================= */
+
+.galeri-kegiatan-section .card-grid {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-content: start;
+
+  flex: 1;
+
+  gap: 14px 10px;
 }
 
-.galeri-container .swiper-scrollbar-drag {
-  border-radius: 10px;
-  background: #007bff;
+.galeri-kegiatan-section .image-item {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  min-width: 0;
+
+  text-align: center;
 }
 
-@media (max-width: 1024px) {
-  .galeri-card {
-    min-height: 0;
+/* =========================================================
+   CLICKABLE IMAGE BOX
+========================================================= */
+
+.galeri-kegiatan-section .image-box {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  appearance: none;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  cursor: zoom-in;
+
+  font-family: inherit;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 5px 14px rgba(0, 0, 0, 0.14);
+
+  transition: border-color 0.25s ease;
+}
+
+.galeri-kegiatan-section .image-box img.image-galeri-kegiatan {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: inherit;
+
+  user-select: none;
+  -webkit-user-drag: none;
+
+  transition: transform 0.35s ease;
+}
+
+/* =========================================================
+   IMAGE OVERLAY
+========================================================= */
+
+.galeri-kegiatan-section .galeri-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background: transparent;
+
+  pointer-events: none;
+
+  transition: background 0.25s ease;
+}
+
+/* =========================================================
+   SUBJECT TAG
+========================================================= */
+
+.galeri-kegiatan-section .image-tag {
+  position: absolute;
+
+  top: 8px;
+  left: 8px;
+
+  z-index: 3;
+
+  max-width: calc(100% - 16px);
+
+  padding: 4px 8px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+
+  background: rgba(0, 123, 255, 0.94);
+
+  color: #ffffff;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+
+  box-shadow: 0 4px 10px rgba(0, 52, 130, 0.2);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   ZOOM INDICATOR
+========================================================= */
+
+.galeri-kegiatan-section .galeri-image-zoom {
+  position: absolute;
+
+  right: 8px;
+  bottom: 8px;
+
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+
+  background: rgba(5, 44, 95, 0.8);
+
+  color: #ffffff;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.18);
+
+  pointer-events: none;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.galeri-kegiatan-section .galeri-image-zoom svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* =========================================================
+   IMAGE CAPTION
+========================================================= */
+
+.galeri-kegiatan-section .image-caption-galeri-kegiatan {
+  width: 100%;
+
+  margin: 7px 0 0;
+
+  color: #f4f4f4;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   HOVER & FOCUS
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .galeri-kegiatan-section .image-box:hover {
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .galeri-kegiatan-section .image-box:hover .image-galeri-kegiatan {
+    transform: scale(1.045);
+  }
+
+  .galeri-kegiatan-section .image-box:hover .galeri-image-overlay {
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  .galeri-kegiatan-section .image-box:hover .galeri-image-zoom {
+    transform: scale(1.08);
+    background: #007bff;
   }
 }
 
+.galeri-kegiatan-section .image-box:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   LIQUID GLASS PAGINATION
+   Pengganti scrollbar lama
+========================================================= */
+
+.galeri-kegiatan-section .galeri-kegiatan-swiper .swiper-pagination {
+  position: relative;
+
+  inset: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: max-content;
+  max-width: 100%;
+
+  margin: 22px auto 2px;
+  padding: 10px 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(0, 123, 255, 0.12);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(225, 239, 255, 0.65)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(0, 123, 255, 0.06),
+    0 8px 20px -12px rgba(0, 73, 155, 0.25);
+}
+
+.galeri-kegiatan-section .galeri-kegiatan-swiper .swiper-pagination-lock {
+  display: none;
+}
+
+.galeri-kegiatan-section .galeri-kegiatan-swiper .swiper-pagination-bullet {
+  display: block;
+
+  width: 8px;
+  height: 8px;
+
+  margin: 0 !important;
+
+  border-radius: 999px;
+
+  background: rgba(0, 123, 255, 0.24);
+
+  opacity: 1;
+
+  cursor: pointer;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.galeri-kegiatan-section
+  .galeri-kegiatan-swiper
+  .swiper-pagination-bullet-active {
+  width: 26px;
+  height: 8px;
+
+  background: linear-gradient(90deg, #0067d9, #39a5ff);
+
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.galeri-kegiatan-section
+  .galeri-kegiatan-swiper
+  .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid #0756ad;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   GALLERY INSTRUCTION
+========================================================= */
+
+.galeri-kegiatan-section .galeri-kegiatan-instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 15px;
+
+  color: #64748b;
+
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.galeri-kegiatan-section .galeri-kegiatan-instruction svg {
+  flex-shrink: 0;
+
+  width: 16px;
+  height: 16px;
+}
+
+/* =========================================================
+   NATIVE GALLERY DIALOG
+========================================================= */
+
+.galeri-kegiatan-dialog {
+  --galeri-popup-radius: 28px;
+  --galeri-photo-radius: 20px;
+
+  position: fixed;
+  inset: 0;
+
+  width: min(960px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+
+  margin: auto;
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: var(--galeri-popup-radius);
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+
+  -webkit-clip-path: inset(0 round var(--galeri-popup-radius));
+
+  clip-path: inset(0 round var(--galeri-popup-radius));
+}
+
+.galeri-kegiatan-dialog:not([open]) {
+  display: none;
+}
+
+.galeri-kegiatan-dialog[open] {
+  animation: galeriKegiatanDialogIn 0.25s ease-out;
+}
+
+/* =========================================================
+   POPUP BACKDROP
+========================================================= */
+
+.galeri-kegiatan-dialog::backdrop {
+  background: rgba(5, 20, 45, 0.82);
+
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+
+  animation: galeriKegiatanBackdropIn 0.2s ease;
+}
+
+/* =========================================================
+   LIQUID GLASS POPUP FRAME
+========================================================= */
+
+.galeri-kegiatan-dialog-content {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+
+  padding: 12px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--galeri-popup-radius);
+
+  background: linear-gradient(145deg, #203653, #0a1830);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   POPUP HEADER
+========================================================= */
+
+.galeri-kegiatan-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  gap: 16px;
+
+  padding: 5px 5px 14px;
+}
+
+.galeri-kegiatan-dialog-title {
+  min-width: 0;
+
+  text-align: left;
+}
+
+.galeri-kegiatan-dialog-title h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.galeri-kegiatan-dialog-title p {
+  margin: 5px 0 0;
+
+  color: #cbd5e1;
+
+  font-size: 12px;
+}
+
+.galeri-kegiatan-dialog-tag {
+  display: inline-flex;
+
+  margin-top: 8px;
+  padding: 4px 12px;
+
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 999px;
+
+  background: rgba(0, 123, 255, 0.2);
+
+  color: #bfdbfe;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   POPUP CLOSE BUTTON
+========================================================= */
+
+.galeri-kegiatan-dialog-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.galeri-kegiatan-dialog-close:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.galeri-kegiatan-dialog-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.galeri-kegiatan-dialog-close svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* =========================================================
+   POPUP SCROLLABLE BODY
+========================================================= */
+
+.galeri-kegiatan-dialog-body {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+
+  border-radius: var(--galeri-photo-radius);
+}
+
+/* =========================================================
+   ROUNDED POPUP IMAGE
+   Menghindari sudut foto yang masih runcing.
+========================================================= */
+
+.galeri-kegiatan-dialog .galeri-kegiatan-dialog-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  border-radius: var(--galeri-photo-radius);
+
+  background: transparent;
+}
+
+.galeri-kegiatan-dialog
+  .galeri-kegiatan-dialog-image-wrapper
+  img.galeri-kegiatan-dialog-image {
+  position: static;
+
+  display: block;
+
+  width: auto !important;
+  height: auto !important;
+
+  max-width: 100%;
+
+  max-height: min(70vh, 760px);
+  max-height: min(70dvh, 760px);
+
+  margin: 0;
+
+  object-fit: contain;
+
+  border-radius: var(--galeri-photo-radius) !important;
+
+  -webkit-clip-path: inset(0 round var(--galeri-photo-radius));
+
+  clip-path: inset(0 round var(--galeri-photo-radius));
+}
+
+/* =========================================================
+   POPUP CAPTION
+========================================================= */
+
+.galeri-kegiatan-dialog-caption {
+  padding: 14px 8px 5px;
+
+  text-align: center;
+}
+
+.galeri-kegiatan-dialog-caption p {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes galeriKegiatanDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes galeriKegiatanBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
 @media (max-width: 767px) {
-  .main-title-galeri-belajar {
+  .galeri-kegiatan-section .galeri-container {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .galeri-kegiatan-section .galeri-kegiatan-header {
+    margin-bottom: 18px;
+  }
+
+  .galeri-kegiatan-section .main-title-galeri-belajar {
     font-size: 1.4rem;
   }
 
-  .galeri-card {
-    min-height: 0;
-    padding: 16px;
+  .galeri-kegiatan-section .galeri-kegiatan-glass-wrapper {
+    padding: 6px 5px 2px;
+
+    border-radius: 20px;
   }
 
-  .card-grid {
-    gap: 8px;
+  .galeri-kegiatan-section .galeri-kegiatan-swiper {
+    padding: 2px 0 10px;
   }
 
-  .card-title-galeri-kegiatan {
+  .galeri-kegiatan-section .galeri-card {
+    padding: 14px;
+
+    border-radius: 18px;
+  }
+
+  .galeri-kegiatan-section .star-icon {
+    width: 90px;
+  }
+
+  .galeri-kegiatan-section .card-title-container {
+    margin-bottom: 12px;
+    padding: 8px;
+
+    border-radius: 10px;
+  }
+
+  .galeri-kegiatan-section .card-title-galeri-kegiatan {
     font-size: 1rem;
   }
 
-  .image-caption-galeri-kegiatan {
-    font-size: 0.68rem;
+  .galeri-kegiatan-section .card-grid {
+    gap: 12px 8px;
+  }
+
+  .galeri-kegiatan-section .image-box {
+    border-radius: 10px;
+  }
+
+  .galeri-kegiatan-section .image-tag {
+    top: 6px;
+    left: 6px;
+
+    padding: 3px 6px;
+
+    font-size: 10px;
+  }
+
+  .galeri-kegiatan-section .galeri-image-zoom {
+    right: 6px;
+    bottom: 6px;
+
+    width: 30px;
+    height: 30px;
+  }
+
+  .galeri-kegiatan-section .galeri-image-zoom svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .galeri-kegiatan-section .image-caption-galeri-kegiatan {
+    font-size: 11px;
+  }
+
+  .galeri-kegiatan-section .galeri-kegiatan-swiper .swiper-pagination {
+    gap: 7px;
+
+    margin-top: 16px;
+    padding: 9px 13px;
+  }
+
+  .galeri-kegiatan-section .galeri-kegiatan-swiper .swiper-pagination-bullet {
+    width: 7px;
+    height: 7px;
+  }
+
+  .galeri-kegiatan-section
+    .galeri-kegiatan-swiper
+    .swiper-pagination-bullet-active {
+    width: 22px;
+    height: 7px;
+  }
+
+  .galeri-kegiatan-section .galeri-kegiatan-instruction {
+    font-size: 12px;
+  }
+
+  .galeri-kegiatan-dialog {
+    --galeri-popup-radius: 20px;
+    --galeri-photo-radius: 14px;
+
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+  }
+
+  .galeri-kegiatan-dialog::backdrop {
+    background: rgba(5, 20, 45, 0.9);
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .galeri-kegiatan-dialog-content {
+    padding: 8px;
+  }
+
+  .galeri-kegiatan-dialog-header {
+    padding: 4px 4px 10px;
+  }
+
+  .galeri-kegiatan-dialog-title h3 {
+    font-size: 14px;
+  }
+
+  .galeri-kegiatan-dialog-title p {
+    font-size: 11px;
+  }
+
+  .galeri-kegiatan-dialog-tag {
+    margin-top: 6px;
+
+    font-size: 10px;
+  }
+
+  .galeri-kegiatan-dialog-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .galeri-kegiatan-dialog-close svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .galeri-kegiatan-dialog
+    .galeri-kegiatan-dialog-image-wrapper
+    img.galeri-kegiatan-dialog-image {
+    max-height: 65vh;
+    max-height: 65dvh;
+  }
+
+  .galeri-kegiatan-dialog-caption {
+    padding: 10px 6px 4px;
+  }
+
+  .galeri-kegiatan-dialog-caption p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 375px) {
+  .galeri-kegiatan-section .galeri-card {
+    padding: 10px;
+  }
+
+  .galeri-kegiatan-section .image-tag {
+    font-size: 9px;
+  }
+
+  .galeri-kegiatan-section .image-caption-galeri-kegiatan {
+    font-size: 10px;
+  }
+
+  .galeri-kegiatan-section .galeri-image-zoom {
+    width: 26px;
+    height: 26px;
+  }
+
+  .galeri-kegiatan-section .galeri-image-zoom svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+.dark .galeri-kegiatan-section .main-title-galeri-belajar {
+  color: #ffffff;
+}
+
+.dark .galeri-kegiatan-section .galeri-kegiatan-glass-wrapper {
+  border-color: rgba(255, 255, 255, 0.1);
+
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.6),
+    rgba(15, 23, 42, 0.3)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 40px rgba(0, 0, 0, 0.24);
+}
+
+.dark .galeri-kegiatan-section .galeri-kegiatan-glass-wrapper::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+}
+
+.dark .galeri-kegiatan-section .galeri-glass-overlay {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.15),
+    rgba(15, 23, 42, 0.25)
+  );
+}
+
+.dark .galeri-kegiatan-section .galeri-kegiatan-swiper .swiper-pagination {
+  border-color: rgba(96, 165, 250, 0.16);
+
+  background: rgba(30, 41, 59, 0.8);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.dark
+  .galeri-kegiatan-section
+  .galeri-kegiatan-swiper
+  .swiper-pagination-bullet {
+  background: rgba(96, 165, 250, 0.28);
+}
+
+.dark
+  .galeri-kegiatan-section
+  .galeri-kegiatan-swiper
+  .swiper-pagination-bullet-active {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.dark .galeri-kegiatan-section .galeri-kegiatan-instruction {
+  color: #94a3b8;
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .galeri-kegiatan-section .image-box,
+  .galeri-kegiatan-section .image-galeri-kegiatan,
+  .galeri-kegiatan-section .galeri-image-overlay,
+  .galeri-kegiatan-section .galeri-image-zoom,
+  .galeri-kegiatan-section .swiper-pagination-bullet,
+  .galeri-kegiatan-dialog-close {
+    transition: none;
+  }
+
+  .galeri-kegiatan-dialog[open],
+  .galeri-kegiatan-dialog::backdrop {
+    animation: none;
+  }
+
+  .galeri-kegiatan-section .image-box:hover .image-galeri-kegiatan,
+  .galeri-kegiatan-section .image-box:hover .galeri-image-zoom {
+    transform: none;
   }
 }
