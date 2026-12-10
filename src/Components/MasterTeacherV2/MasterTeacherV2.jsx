@@ -124,6 +124,10 @@ const dummyMasterTeacher = [
 // Urutan terbaru ke terlama. Tambahkan poster bulan baru di awal array.
 const bestTeachers = [
   {
+    period: "November 2026",
+    image: "/images/best-teacher/best-teacher-november.webp",
+  },
+  {
     period: "October 2026",
     image: "/images/best-teacher/best-teacher-october.webp",
   },
