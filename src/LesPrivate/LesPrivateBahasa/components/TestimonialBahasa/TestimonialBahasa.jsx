@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { Quote } from "lucide-react";
 import { useEffect, useState } from "react";
 

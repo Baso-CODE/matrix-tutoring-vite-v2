@@ -33,6 +33,7 @@ import LesPrivateSMPHeader from "./components/LesPrivateSMPHeader";
 import ProgramBelajarSMP from "./components/ProgramBelajarSMP/ProgramBelajarSMP";
 import SolusiBelajarSMP from "./components/SolusiBelajarSMP/SolusiBelajarSMP";
 import TargetBelajarSMP from "./components/TargetBelajarSMP/TargetBelajarSMP";
+import { jsonEscape } from "../../helper/security/jsonLd";
 
 const items = [
   {
@@ -183,7 +184,7 @@ const LesPrivateSMP = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -197,8 +198,8 @@ const LesPrivateSMP = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]

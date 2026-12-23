@@ -33,6 +33,7 @@ import MainSubjectsSD from "../components/MainSubjectsSD/MainSubjectsSD";
 import ProgramLesPrivatSD from "../components/ProgramLesPrivatSD/ProgramLesPrivatSD";
 import ProgramSD from "../components/ProgramSD/ProgramSD";
 import WhyChooseProgramSD from "../components/WhyChooseProgramSD/WhyChooseProgramSD";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -230,7 +231,7 @@ const LesPrivateSDKabupaten = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -252,8 +253,8 @@ const LesPrivateSDKabupaten = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${baseUrl}/bimbel-les-privat-sd-terbaik/kabupaten/${kabupatenSlug}",
-                        "name": "Les Privat ${programName} di ${nameCountry}"
+                        "@id": "${baseUrl}/bimbel-les-privat-sd-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}",
+                        "name": "Les Privat ${programName} di ${jsonEscape(nameCountry)}"
                       }
                     }
                   ]
@@ -262,9 +263,9 @@ const LesPrivateSDKabupaten = () => {
                     "@context": "https://schema.org",
                     "@type": "EducationalOrganization",
                     "name": "Matrix Tutoring",
-                    "description": "Les Privat SD terbaik di Kabupaten ${nameCountry} dengan guru berpengalaman dan program belajar interaktif. Fokus pada penguasaan konsep, peningkatan nilai, dan kemandirian belajar anak.",
-                    "url": "https://lesprivat.bimbelmatrix.com/les-privat-sd-terbaik/kabupaten/${kabupatenSlug}",
-                    "areaServed": "Kabupaten ${nameCountry}",
+                    "description": "Les Privat SD terbaik di Kabupaten ${jsonEscape(nameCountry)} dengan guru berpengalaman dan program belajar interaktif. Fokus pada penguasaan konsep, peningkatan nilai, dan kemandirian belajar anak.",
+                    "url": "https://lesprivat.bimbelmatrix.com/les-privat-sd-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}",
+                    "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
                     "sameAs": [
                     "https://www.instagram.com/matrixtutoring.id",
                     "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -282,29 +283,29 @@ const LesPrivateSDKabupaten = () => {
                    "areaServed": "ID",
                    "availableLanguage": ["Indonesian", "English"]
                     },
-                   "keywords": "les privat SD Kabupaten ${nameCountry}, bimbel SD Terbaik Kabupaten ${nameCountry}, guru datang ke rumah SD, les Matematika, les SD online Kabupaten ${nameCountry}, bimbingan belajar anak SD"
+                   "keywords": "les privat SD Kabupaten ${jsonEscape(nameCountry)}, bimbel SD Terbaik Kabupaten ${jsonEscape(nameCountry)}, guru datang ke rumah SD, les Matematika, les SD online Kabupaten ${jsonEscape(nameCountry)}, bimbingan belajar anak SD"
                 },
 
                 {
                  "@type": "WebPage",
-                 "@id": "${canonicalUrl}#webpage",
-                 "url": "${canonicalUrl}",
-                 "name": "Les Privat SD Kabupaten ${nameCountry} | Matrix Tutoring",
+                 "@id": "${jsonEscape(canonicalUrl)}#webpage",
+                 "url": "${jsonEscape(canonicalUrl)}",
+                 "name": "Les Privat SD Kabupaten ${jsonEscape(nameCountry)} | Matrix Tutoring",
                  "inLanguage": "id-ID",
-                 "description": "Matrix Tutoring menghadirkan Les Privat SD terbaik di Kabupaten ${nameCountry}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
+                 "description": "Matrix Tutoring menghadirkan Les Privat SD terbaik di Kabupaten ${jsonEscape(nameCountry)}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
                  "isPartOf": { "@id": "${baseUrl}" },
-                 "about": { "@id": "${canonicalUrl}#organization" },
+                 "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                  "mainEntity": {
                  "@type": "Service",
-                 "name": "Les Privat SD di Kabupaten ${nameCountry}",
-                 "provider": { "@id": "${canonicalUrl}#organization" },
+                 "name": "Les Privat SD di Kabupaten ${jsonEscape(nameCountry)}",
+                 "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                  "serviceType": "Les Privat SD",
-                 "areaServed": "Kabupaten ${nameCountry}",
+                 "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
                  "offers": {
                  "@type": "Offer",
                  "priceCurrency": "IDR",
                  "availability": "https://schema.org/InStock",
-                 "url": "${canonicalUrl}"
+                 "url": "${jsonEscape(canonicalUrl)}"
                      }
                    }
                 },
@@ -312,19 +313,19 @@ const LesPrivateSDKabupaten = () => {
 
                 {
                   "@type": "FAQPage",
-                  "@id": "${canonicalUrl}#faq",
+                  "@id": "${jsonEscape(canonicalUrl)}#faq",
                   "mainEntity": [
                   {
                    "@type": "Question",
-                   "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kabupaten ${nameCountry}?",
+                   "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kabupaten ${jsonEscape(nameCountry)}?",
                    "acceptedAnswer": {
                      "@type": "Answer",
-                     "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${nameCountry}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
+                     "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${jsonEscape(nameCountry)}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
                     }
                  },
                  {
                   "@type": "Question",
-                   "name": "Apakah tersedia les privat online untuk siswa SD di Kabupaten ${nameCountry}?",
+                   "name": "Apakah tersedia les privat online untuk siswa SD di Kabupaten ${jsonEscape(nameCountry)}?",
                    "acceptedAnswer": {
                      "@type": "Answer",
                      "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SD secara online dengan guru profesional dan sistem belajar interaktif."

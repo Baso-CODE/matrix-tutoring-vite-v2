@@ -31,6 +31,7 @@ import HeroBahasa from "./components/HeroBahasa/HeroBahasa";
 import LanguageOptions from "./components/LanguageOptions/LanguageOptions";
 import ProgaramInsenstifBahasa from "./components/ProgaramInsenstifBahasa/ProgaramInsenstifBahasa";
 import ProgaramLesPrivatBahasa from "./components/ProgaramLesPrivatBahasa/ProgaramLesPrivatBahasa";
+import { jsonEscape } from "../../helper/security/jsonLd";
 
 const items = [
   {
@@ -171,7 +172,7 @@ const LesPrivateBahasa = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -185,8 +186,8 @@ const LesPrivateBahasa = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]

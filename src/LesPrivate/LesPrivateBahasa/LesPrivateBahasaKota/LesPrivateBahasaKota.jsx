@@ -33,6 +33,7 @@ import FlowPembelajaranBahasa from "../components/FlowPembelajaranBahasa/FlowPem
 import LanguageOptions from "../components/LanguageOptions/LanguageOptions";
 import ProgaramInsenstifBahasa from "../components/ProgaramInsenstifBahasa/ProgaramInsenstifBahasa";
 import ProgaramLesPrivatBahasa from "../components/ProgaramLesPrivatBahasa/ProgaramLesPrivatBahasa";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -235,7 +236,7 @@ const LesPrivateBahasaKota = () => {
       "@graph": [
         {
           "@type": "BreadcrumbList",
-          "@id": "${canonicalUrl}#breadcrumb",
+          "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -257,8 +258,8 @@ const LesPrivateBahasaKota = () => {
               "@type": "ListItem",
               "position": "3",
               "item": {
-                "@id": "${canonicalUrl}",
-                "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                "@id": "${jsonEscape(canonicalUrl)}",
+                "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
               }
             }
           ]
@@ -268,9 +269,9 @@ const LesPrivateBahasaKota = () => {
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
           "name": "Matrix Tutoring",
-          "description": "Les Privat Bahasa Asing & Inggris terbaik di Kota ${nameCountry}. Kursus Bahasa Inggris, Korea, Jepang, Mandarin, dan Arab. Bimbingan TOEFL, IELTS, dan percakapan dengan tutor profesional. Bisa online atau guru datang ke rumah.",
-          "url": "https://lesprivat.bimbelmatrix.com/kursus-bahasa-asing-terbaik/kota/${kotaSlug}",
-          "areaServed": "Kota ${nameCountry}",
+          "description": "Les Privat Bahasa Asing & Inggris terbaik di Kota ${jsonEscape(nameCountry)}. Kursus Bahasa Inggris, Korea, Jepang, Mandarin, dan Arab. Bimbingan TOEFL, IELTS, dan percakapan dengan tutor profesional. Bisa online atau guru datang ke rumah.",
+          "url": "https://lesprivat.bimbelmatrix.com/kursus-bahasa-asing-terbaik/kota/${jsonEscape(kotaSlug)}",
+          "areaServed": "Kota ${jsonEscape(nameCountry)}",
           "sameAs": [
              "https://www.instagram.com/matrixtutoring.id",
              "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -281,48 +282,48 @@ const LesPrivateBahasaKota = () => {
             "name": "Matrix Tutoring",
             "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
           },
-          "keywords": "les privat bahasa Inggris Kota ${nameCountry}, kursus TOEFL Kota ${nameCountry}, kursus IELTS Kota ${nameCountry}, les bahasa Korea Kota ${nameCountry}, les bahasa Jepang Kota ${nameCountry}, les Mandarin Kota ${nameCountry}, guru bahasa asing datang ke rumah, kursus bahasa asing online Kota ${nameCountry}, les grammar dan speaking Kota ${nameCountry}, bimbel bahasa Inggris profesional"
+          "keywords": "les privat bahasa Inggris Kota ${jsonEscape(nameCountry)}, kursus TOEFL Kota ${jsonEscape(nameCountry)}, kursus IELTS Kota ${jsonEscape(nameCountry)}, les bahasa Korea Kota ${jsonEscape(nameCountry)}, les bahasa Jepang Kota ${jsonEscape(nameCountry)}, les Mandarin Kota ${jsonEscape(nameCountry)}, guru bahasa asing datang ke rumah, kursus bahasa asing online Kota ${jsonEscape(nameCountry)}, les grammar dan speaking Kota ${jsonEscape(nameCountry)}, bimbel bahasa Inggris profesional"
         },
         
         {
           "@type": "WebPage",
-          "@id": "${canonicalUrl}#webpage",
-          "url": "${canonicalUrl}",
-          "name": "Les Privat Bahasa Asing Kota ${nameCountry} | Matrix Tutoring",
+          "@id": "${jsonEscape(canonicalUrl)}#webpage",
+          "url": "${jsonEscape(canonicalUrl)}",
+          "name": "Les Privat Bahasa Asing Kota ${jsonEscape(nameCountry)} | Matrix Tutoring",
           "inLanguage": "id-ID",
-          "description": "Matrix Tutoring menghadirkan Les Privat Bahasa Asing (Inggris, Korea, Jepang, Mandarin, dll) terbaik di Kota ${nameCountry}. Program intensif untuk meningkatkan TOEFL, IELTS, atau kemampuan percakapan.",
+          "description": "Matrix Tutoring menghadirkan Les Privat Bahasa Asing (Inggris, Korea, Jepang, Mandarin, dll) terbaik di Kota ${jsonEscape(nameCountry)}. Program intensif untuk meningkatkan TOEFL, IELTS, atau kemampuan percakapan.",
           "isPartOf": { "@id": "${baseUrl}" },
-          "about": { "@id": "${canonicalUrl}#organization" },
+          "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
           "mainEntity": {
             "@type": "Service",
-            "name": "Les Privat Bahasa Asing di Kota ${nameCountry}",
-            "provider": { "@id": "${canonicalUrl}#organization" },
+            "name": "Les Privat Bahasa Asing di Kota ${jsonEscape(nameCountry)}",
+            "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
             "serviceType": "Kursus Bahasa Asing",
-            "areaServed": "Kota ${nameCountry}",
+            "areaServed": "Kota ${jsonEscape(nameCountry)}",
             "offers": {
               "@type": "Offer",
               "priceCurrency": "IDR",
               "availability": "https://schema.org/InStock",
-              "url": "${canonicalUrl}"
+              "url": "${jsonEscape(canonicalUrl)}"
             }
           }
         },
           
         {
           "@type": "FAQPage",
-          "@id": "${canonicalUrl}#faq",
+          "@id": "${jsonEscape(canonicalUrl)}#faq",
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kota ${nameCountry} untuk kursus Bahasa Asing?",
+              "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kota ${jsonEscape(nameCountry)} untuk kursus Bahasa Asing?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${nameCountry} untuk belajar berbagai Bahasa Asing. Jadwal bisa disesuaikan dengan kebutuhan belajar Anda."
+                "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${jsonEscape(nameCountry)} untuk belajar berbagai Bahasa Asing. Jadwal bisa disesuaikan dengan kebutuhan belajar Anda."
               }
             },
             {
               "@type": "Question",
-              "name": "Apakah tersedia les privat online untuk Bahasa Asing (misalnya TOEFL/IELTS) di Kota ${nameCountry}?",
+              "name": "Apakah tersedia les privat online untuk Bahasa Asing (misalnya TOEFL/IELTS) di Kota ${jsonEscape(nameCountry)}?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Tentu. Matrix Tutoring menyediakan layanan les privat Bahasa Asing, termasuk persiapan TOEFL dan IELTS, secara online dengan guru profesional dan sistem belajar interaktif."

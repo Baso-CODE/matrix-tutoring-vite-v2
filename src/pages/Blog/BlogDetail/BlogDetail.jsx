@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { sanitizeHtml, sanitizeInline } from "../../../helper/security/sanitizeHtml";
 import "./BlogDetail.css";
 
 const API_URL = "https://goenakan.id/wp-json/wp/v2/posts?slug=";
@@ -76,7 +77,7 @@ const BlogDetail = () => {
       )}
       <h1
         className="blog-title"
-        dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+        dangerouslySetInnerHTML={{ __html: sanitizeInline(post.title.rendered) }}
       />
       {/* Author Info */}
       <div className="blog-author">
@@ -98,7 +99,7 @@ const BlogDetail = () => {
       </div>
       <div
         className="blog-content"
-        dangerouslySetInnerHTML={{ __html: post.content.rendered }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content.rendered) }}
       />
     </div>
   );

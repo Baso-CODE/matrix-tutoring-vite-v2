@@ -33,6 +33,7 @@ import MainSubjectsSD from "../components/MainSubjectsSD/MainSubjectsSD";
 import ProgramLesPrivatSD from "../components/ProgramLesPrivatSD/ProgramLesPrivatSD";
 import ProgramSD from "../components/ProgramSD/ProgramSD";
 import WhyChooseProgramSD from "../components/WhyChooseProgramSD/WhyChooseProgramSD";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -227,7 +228,7 @@ const LesPrivateSDKelurahan = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -249,8 +250,8 @@ const LesPrivateSDKelurahan = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -259,9 +260,9 @@ const LesPrivateSDKelurahan = () => {
                     "@context": "https://schema.org",
                     "@type": "EducationalOrganization",
                     "name": "Matrix Tutoring",
-                    "description": "Les Privat SD terbaik di Kelurahan ${nameCountry} bersama tutor berpengalaman. Program interaktif, kurikulum nasional & internasional, serta jadwal fleksibel untuk anak SD Anda.",
-                    "url": "https://lesprivat.bimbelmatrix.com/les-privat-sd-terbaik/kelurahan/${nameCountry}",
-                    "areaServed": "Kelurahan ${nameCountry}",
+                    "description": "Les Privat SD terbaik di Kelurahan ${jsonEscape(nameCountry)} bersama tutor berpengalaman. Program interaktif, kurikulum nasional & internasional, serta jadwal fleksibel untuk anak SD Anda.",
+                    "url": "https://lesprivat.bimbelmatrix.com/les-privat-sd-terbaik/kelurahan/${jsonEscape(nameCountry)}",
+                    "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                     "sameAs": [
                     "https://www.instagram.com/matrixtutoring.id",
                     "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -279,30 +280,30 @@ const LesPrivateSDKelurahan = () => {
                    "areaServed": "ID",
                    "availableLanguage": ["Indonesian", "English"]
                     },
-                  "keywords": "les privat SD Kelurahan ${nameCountry}, bimbel SD Terbaik Kelurahan ${nameCountry}, guru datang ke rumah SD, les Matematika, les SD online Kelurahan ${nameCountry}, bimbingan belajar anak SD"
+                  "keywords": "les privat SD Kelurahan ${jsonEscape(nameCountry)}, bimbel SD Terbaik Kelurahan ${jsonEscape(nameCountry)}, guru datang ke rumah SD, les Matematika, les SD online Kelurahan ${jsonEscape(nameCountry)}, bimbingan belajar anak SD"
                 },
 
 
                 {
                  "@type": "WebPage",
-                 "@id": "${canonicalUrl}#webpage",
-                 "url": "${canonicalUrl}",
-                 "name": "Les Privat SD Kelurahan ${nameCountry} | Matrix Tutoring",
+                 "@id": "${jsonEscape(canonicalUrl)}#webpage",
+                 "url": "${jsonEscape(canonicalUrl)}",
+                 "name": "Les Privat SD Kelurahan ${jsonEscape(nameCountry)} | Matrix Tutoring",
                  "inLanguage": "id-ID",
-                 "description": "Matrix Tutoring menghadirkan Les Privat SD terbaik di Kelurahan ${nameCountry}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
+                 "description": "Matrix Tutoring menghadirkan Les Privat SD terbaik di Kelurahan ${jsonEscape(nameCountry)}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
                  "isPartOf": { "@id": "${baseUrl}" },
-                 "about": { "@id": "${canonicalUrl}#organization" },
+                 "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                  "mainEntity": {
                  "@type": "Service",
-                 "name": "Les Privat SD di Kelurahan ${nameCountry}",
-                 "provider": { "@id": "${canonicalUrl}#organization" },
+                 "name": "Les Privat SD di Kelurahan ${jsonEscape(nameCountry)}",
+                 "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                  "serviceType": "Les Privat SD",
-                 "areaServed": "Kelurahan ${nameCountry}",
+                 "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                  "offers": {
                  "@type": "Offer",
                  "priceCurrency": "IDR",
                  "availability": "https://schema.org/InStock",
-                 "url": "${canonicalUrl}"
+                 "url": "${jsonEscape(canonicalUrl)}"
                      }
                    }
                 },
@@ -310,19 +311,19 @@ const LesPrivateSDKelurahan = () => {
 
                 {
                   "@type": "FAQPage",
-                  "@id": "${canonicalUrl}#faq",
+                  "@id": "${jsonEscape(canonicalUrl)}#faq",
                   "mainEntity": [
                   {
                    "@type": "Question",
-                   "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kelurahan ${nameCountry}?",
+                   "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kelurahan ${jsonEscape(nameCountry)}?",
                    "acceptedAnswer": {
                      "@type": "Answer",
-                     "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kelurahan ${nameCountry}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
+                     "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kelurahan ${jsonEscape(nameCountry)}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
                     }
                  },
                  {
                    "@type": "Question",
-                   "name": "Apakah tersedia les privat online untuk siswa SD di Kelurahan ${nameCountry}?",
+                   "name": "Apakah tersedia les privat online untuk siswa SD di Kelurahan ${jsonEscape(nameCountry)}?",
                    "acceptedAnswer": {
                      "@type": "Answer",
                      "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SD secara online dengan guru profesional dan sistem belajar interaktif."

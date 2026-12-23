@@ -35,6 +35,7 @@ import AdaptiveLearningSMP from "../components/AdaptiveLearningSMP/AdaptiveLearn
 import ProgramBelajarSMP from "../components/ProgramBelajarSMP/ProgramBelajarSMP";
 import SolusiBelajarSMP from "../components/SolusiBelajarSMP/SolusiBelajarSMP";
 import TargetBelajarSMP from "../components/TargetBelajarSMP/TargetBelajarSMP";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 const items = [
   {
     text: "Les Privat SMP – Guru Les Privat SMP ke Rumah dan Bimbel Online",
@@ -245,7 +246,7 @@ const LesPrivateSMPKabupaten = () => {
     
     {
       "@type": "BreadcrumbList",
-      "@id": "${canonicalUrl}#breadcrumb",
+      "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -267,8 +268,8 @@ const LesPrivateSMPKabupaten = () => {
           "@type": "ListItem",
           "position": "3",
           "item": {
-            "@id": "${baseUrl}/bimbel-les-privat-smp-terbaik/kabupaten/${kabupatenSlug}",
-            "name": "Les Privat ${programName} di ${nameCountry}"
+            "@id": "${baseUrl}/bimbel-les-privat-smp-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}",
+            "name": "Les Privat ${programName} di ${jsonEscape(nameCountry)}"
           }
         }
       ]
@@ -276,11 +277,11 @@ const LesPrivateSMPKabupaten = () => {
     
     {
       "@type": "EducationalOrganization",
-      "@id": "${canonicalUrl}#organization",
+      "@id": "${jsonEscape(canonicalUrl)}#organization",
       "name": "Matrix Tutoring",
-      "description": "Les Privat SMP terbaik di Kabupaten ${nameCountry} bersama Matrix Tutoring. Guru berpengalaman membantu siswa meningkatkan nilai, memahami pelajaran, dan mempersiapkan ujian masuk SMA favorit. Bisa datang ke rumah atau online.",
-      "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-smp-terbaik/kabupaten/${kabupatenSlug}",
-      "areaServed": "Kabupaten ${nameCountry}",
+      "description": "Les Privat SMP terbaik di Kabupaten ${jsonEscape(nameCountry)} bersama Matrix Tutoring. Guru berpengalaman membantu siswa meningkatkan nilai, memahami pelajaran, dan mempersiapkan ujian masuk SMA favorit. Bisa datang ke rumah atau online.",
+      "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-smp-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}",
+      "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
       "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp",
       "sameAs": [
         "https://www.instagram.com/matrixtutoring.id",
@@ -299,48 +300,48 @@ const LesPrivateSMPKabupaten = () => {
         "areaServed": "ID",
         "availableLanguage": ["Indonesian", "English"]
       },
-      "keywords": "les privat SMP Kabupaten ${nameCountry}, guru datang ke rumah SMP, bimbel SMP online, les Matematika SMP Kabupaten ${nameCountry}, Matrix Tutoring SMP ${nameCountry}"
+      "keywords": "les privat SMP Kabupaten ${jsonEscape(nameCountry)}, guru datang ke rumah SMP, bimbel SMP online, les Matematika SMP Kabupaten ${jsonEscape(nameCountry)}, Matrix Tutoring SMP ${jsonEscape(nameCountry)}"
     },
    
     {
       "@type": "WebPage",
-      "@id": "${canonicalUrl}#webpage",
-      "url": "${canonicalUrl}",
-      "name": "Les Privat SMP Kabupaten ${nameCountry} | Matrix Tutoring",
+      "@id": "${jsonEscape(canonicalUrl)}#webpage",
+      "url": "${jsonEscape(canonicalUrl)}",
+      "name": "Les Privat SMP Kabupaten ${jsonEscape(nameCountry)} | Matrix Tutoring",
       "inLanguage": "id-ID",
-      "description": "Matrix Tutoring menghadirkan Les Privat SMP terbaik di Kabupaten ${nameCountry}. Fokus pada prestasi akademik, pemahaman materi, dan persiapan ujian masuk SMA favorit.",
+      "description": "Matrix Tutoring menghadirkan Les Privat SMP terbaik di Kabupaten ${jsonEscape(nameCountry)}. Fokus pada prestasi akademik, pemahaman materi, dan persiapan ujian masuk SMA favorit.",
       "isPartOf": { "@id": "${baseUrl}" },
-      "about": { "@id": "${canonicalUrl}#organization" },
+      "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
       "mainEntity": {
         "@type": "Service",
-        "name": "Les Privat SMP di Kabupaten ${nameCountry}",
-        "provider": { "@id": "${canonicalUrl}#organization" },
+        "name": "Les Privat SMP di Kabupaten ${jsonEscape(nameCountry)}",
+        "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
         "serviceType": "Les Privat SMP",
-        "areaServed": "Kabupaten ${nameCountry}",
+        "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
         "offers": {
           "@type": "Offer",
           "priceCurrency": "IDR",
           "availability": "https://schema.org/InStock",
-          "url": "${canonicalUrl}"
+          "url": "${jsonEscape(canonicalUrl)}"
         }
       }
     },
     
     {
       "@type": "FAQPage",
-      "@id": "${canonicalUrl}#faq",
+      "@id": "${jsonEscape(canonicalUrl)}#faq",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kabupaten ${nameCountry}?",
+          "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kabupaten ${jsonEscape(nameCountry)}?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${nameCountry}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
+            "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${jsonEscape(nameCountry)}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
           }
         },
         {
           "@type": "Question",
-          "name": "Apakah tersedia les privat online untuk siswa SMP di Kabupaten ${nameCountry}?",
+          "name": "Apakah tersedia les privat online untuk siswa SMP di Kabupaten ${jsonEscape(nameCountry)}?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SMP secara online dengan guru profesional dan sistem belajar interaktif."

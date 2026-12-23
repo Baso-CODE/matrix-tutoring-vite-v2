@@ -36,6 +36,7 @@ import ProgramLesPrivatTKA from "./components/ProgramLesPrivatTKA/ProgramLesPriv
 import SistemBelajarTKA from "./components/SistemBelajarTKA/SistemBelajarTKA";
 import TKAFlow from "./components/TKAFlow/TKAFlow";
 import TKAPillarsShowcase from "./components/TKAPillarsShowcase/TKAPillarsShowcase";
+import { jsonEscape } from "../../helper/security/jsonLd";
 
 const items = [
   {
@@ -177,7 +178,7 @@ const LesPrivateTKA = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -191,8 +192,8 @@ const LesPrivateTKA = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]

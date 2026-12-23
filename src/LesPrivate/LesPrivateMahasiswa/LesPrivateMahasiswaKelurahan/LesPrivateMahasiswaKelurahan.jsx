@@ -33,6 +33,7 @@ import LesPrivateMahasiswaHeader from "../components/LesPrivateMahasiswaHeader";
 import PopularCourses from "../components/PopularCourses/PopularCourses";
 import ProgamLesPrivatMahasiswa from "../components/ProgamLesPrivatMahasiswa/ProgamLesPrivatMahasiswa";
 import UniversitySuccessFlow from "../components/UniversitySuccessFlow/UniversitySuccessFlow";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -238,7 +239,7 @@ const LesPrivateMahasiswaKelurahan = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -262,8 +263,8 @@ const LesPrivateMahasiswaKelurahan = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -272,9 +273,9 @@ const LesPrivateMahasiswaKelurahan = () => {
                 "@context": "https://schema.org",
                 "@type": "EducationalOrganization",
                 "name": "Matrix Tutoring",
-                "description": "Les Privat Mahasiswa terbaik di Kelurahan ${nameCountry}. Fokus bimbingan skripsi, tugas kuliah, dan ujian untuk semua jurusan. Tutor profesional, metode fleksibel, bisa online atau datang ke rumah.",
-                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-mahasiswa-terbaik/kelurahan/${kelurahanSlug}",
-                "areaServed": "Kelurahan ${nameCountry}",
+                "description": "Les Privat Mahasiswa terbaik di Kelurahan ${jsonEscape(nameCountry)}. Fokus bimbingan skripsi, tugas kuliah, dan ujian untuk semua jurusan. Tutor profesional, metode fleksibel, bisa online atau datang ke rumah.",
+                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-mahasiswa-terbaik/kelurahan/${jsonEscape(kelurahanSlug)}",
+                "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                 "sameAs": [
                             "https://www.instagram.com/matrixtutoring.id",
                             "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -285,7 +286,7 @@ const LesPrivateMahasiswaKelurahan = () => {
                            "name": "Matrix Tutoring",
                            "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
                           },
-                "keywords": "les privat mahasiswa Kelurahan ${nameCountry}, bimbingan skripsi Kelurahan ${nameCountry}, tutor tugas kuliah Kelurahan ${nameCountry}, guru datang ke rumah mahasiswa, les online mahasiswa Kelurahan ${nameCountry}, bimbel mahasiswa semua jurusan, bimbingan tugas akhir Kelurahan ${nameCountry}, belajar skripsi cepat Kelurahan ${nameCountry}"
+                "keywords": "les privat mahasiswa Kelurahan ${jsonEscape(nameCountry)}, bimbingan skripsi Kelurahan ${jsonEscape(nameCountry)}, tutor tugas kuliah Kelurahan ${jsonEscape(nameCountry)}, guru datang ke rumah mahasiswa, les online mahasiswa Kelurahan ${jsonEscape(nameCountry)}, bimbel mahasiswa semua jurusan, bimbingan tugas akhir Kelurahan ${jsonEscape(nameCountry)}, belajar skripsi cepat Kelurahan ${jsonEscape(nameCountry)}"
                  }
               ]
             }

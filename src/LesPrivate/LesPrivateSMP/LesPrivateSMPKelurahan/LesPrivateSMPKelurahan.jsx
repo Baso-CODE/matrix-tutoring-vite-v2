@@ -35,6 +35,7 @@ import AdaptiveLearningSMP from "../components/AdaptiveLearningSMP/AdaptiveLearn
 import ProgramBelajarSMP from "../components/ProgramBelajarSMP/ProgramBelajarSMP";
 import SolusiBelajarSMP from "../components/SolusiBelajarSMP/SolusiBelajarSMP";
 import TargetBelajarSMP from "../components/TargetBelajarSMP/TargetBelajarSMP";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 const items = [
   {
     text: "Les Privat SMP – Guru Les Privat SMP ke Rumah dan Bimbel Online",
@@ -241,7 +242,7 @@ const LesPrivateSMPKelurahan = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -263,8 +264,8 @@ const LesPrivateSMPKelurahan = () => {
                       "@type": "ListItem",
                       "position": "6",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -275,9 +276,9 @@ const LesPrivateSMPKelurahan = () => {
                  "@context": "https://schema.org",
                  "@type": "EducationalOrganization",
                  "name": "Matrix Tutoring",
-                 "description": "Les Privat SMP terbaik di Kelurahan ${nameCountry} dengan guru berpengalaman. Fokus pada peningkatan prestasi akademik, persiapan ujian, dan strategi masuk SMA favorit. Jadwal fleksibel & bisa online maupun datang ke rumah.",
-                 "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-smp-terbaik/kelurahan/${kelurahanSlug}",
-                 "areaServed": "Kelurahan ${nameCountry}",
+                 "description": "Les Privat SMP terbaik di Kelurahan ${jsonEscape(nameCountry)} dengan guru berpengalaman. Fokus pada peningkatan prestasi akademik, persiapan ujian, dan strategi masuk SMA favorit. Jadwal fleksibel & bisa online maupun datang ke rumah.",
+                 "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-smp-terbaik/kelurahan/${jsonEscape(kelurahanSlug)}",
+                 "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                  "sameAs": [
                  "https://www.instagram.com/matrixtutoring.id",
                  "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -295,48 +296,48 @@ const LesPrivateSMPKelurahan = () => {
                     "areaServed": "ID",
                     "availableLanguage": ["Indonesian", "English"]
                       },
-                  "keywords": "les privat SMP Kelurahan ${nameCountry}, bimbel SMP Terbaik Kelurahan ${nameCountry}, guru datang ke rumah SMP, les Matematika, les SMP online Kelurahan ${nameCountry}, bimbingan belajar anak SMP"
+                  "keywords": "les privat SMP Kelurahan ${jsonEscape(nameCountry)}, bimbel SMP Terbaik Kelurahan ${jsonEscape(nameCountry)}, guru datang ke rumah SMP, les Matematika, les SMP online Kelurahan ${jsonEscape(nameCountry)}, bimbingan belajar anak SMP"
                 },
                 
                {
                  "@type": "WebPage",
-                 "@id": "${canonicalUrl}#webpage",
-                 "url": "${canonicalUrl}",
-                 "name": "Les Privat SMP Kelurahan ${nameCountry} | Matrix Tutoring",
+                 "@id": "${jsonEscape(canonicalUrl)}#webpage",
+                 "url": "${jsonEscape(canonicalUrl)}",
+                 "name": "Les Privat SMP Kelurahan ${jsonEscape(nameCountry)} | Matrix Tutoring",
                  "inLanguage": "id-ID",
-                 "description": "Matrix Tutoring menghadirkan Les Privat SMP terbaik di Kelurahan ${nameCountry}. Fokus pada prestasi akademik, pemahaman materi, dan persiapan ujian masuk SMA favorit.",
+                 "description": "Matrix Tutoring menghadirkan Les Privat SMP terbaik di Kelurahan ${jsonEscape(nameCountry)}. Fokus pada prestasi akademik, pemahaman materi, dan persiapan ujian masuk SMA favorit.",
                  "isPartOf": { "@id": "${baseUrl}" },
-                 "about": { "@id": "${canonicalUrl}#organization" },
+                 "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                  "mainEntity": {
                    "@type": "Service",
-                   "name": "Les Privat SMP di Kelurahan ${nameCountry}",
-                   "provider": { "@id": "${canonicalUrl}#organization" },
+                   "name": "Les Privat SMP di Kelurahan ${jsonEscape(nameCountry)}",
+                   "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                    "serviceType": "Les Privat SMP",
-                   "areaServed": "Kelurahan ${nameCountry}",
+                   "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                    "offers": {
                    "@type": "Offer",
                    "priceCurrency": "IDR",
                    "availability": "https://schema.org/InStock",
-                   "url": "${canonicalUrl}"
+                   "url": "${jsonEscape(canonicalUrl)}"
                   }
                 }
               },
              
              {
               "@type": "FAQPage",
-               "@id": "${canonicalUrl}#faq",
+               "@id": "${jsonEscape(canonicalUrl)}#faq",
                "mainEntity": [
                  {
                   "@type": "Question",
-                  "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kelurahan ${nameCountry}?",
+                  "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kelurahan ${jsonEscape(nameCountry)}?",
                    "acceptedAnswer": {
                    "@type": "Answer",
-                   "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kelurahan ${nameCountry}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
+                   "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kelurahan ${jsonEscape(nameCountry)}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
                   }
                 },
               {
                 "@type": "Question",
-                "name": "Apakah tersedia les privat online untuk siswa SMP di Kelurahan ${nameCountry}?",
+                "name": "Apakah tersedia les privat online untuk siswa SMP di Kelurahan ${jsonEscape(nameCountry)}?",
                 "acceptedAnswer": {
                 "@type": "Answer",
                  "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SMP secara online dengan guru profesional dan sistem belajar interaktif."

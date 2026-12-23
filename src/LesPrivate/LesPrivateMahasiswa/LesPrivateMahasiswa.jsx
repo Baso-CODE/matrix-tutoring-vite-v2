@@ -31,6 +31,7 @@ import LesPrivateMahasiswaHeader from "./components/LesPrivateMahasiswaHeader";
 import PopularCourses from "./components/PopularCourses/PopularCourses";
 import ProgamLesPrivatMahasiswa from "./components/ProgamLesPrivatMahasiswa/ProgamLesPrivatMahasiswa";
 import UniversitySuccessFlow from "./components/UniversitySuccessFlow/UniversitySuccessFlow";
+import { jsonEscape } from "../../helper/security/jsonLd";
 
 const items = [
   {
@@ -180,7 +181,7 @@ const LesPrivateMahasiswa = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -194,8 +195,8 @@ const LesPrivateMahasiswa = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]

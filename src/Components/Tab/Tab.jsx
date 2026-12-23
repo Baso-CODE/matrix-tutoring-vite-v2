@@ -1,6 +1,5 @@
-/* eslint-disable import/no-anonymous-default-export */
 import React from "react";
 
-export default ({ children }) => {
+export default function Tab({ children }) {
   return children;
-};
+}

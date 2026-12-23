@@ -33,6 +33,7 @@ import LesPrivateMahasiswaHeader from "../components/LesPrivateMahasiswaHeader";
 import PopularCourses from "../components/PopularCourses/PopularCourses";
 import ProgamLesPrivatMahasiswa from "../components/ProgamLesPrivatMahasiswa/ProgamLesPrivatMahasiswa";
 import UniversitySuccessFlow from "../components/UniversitySuccessFlow/UniversitySuccessFlow";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -241,7 +242,7 @@ const LesPrivateMahasiswaKabupaten = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -263,8 +264,8 @@ const LesPrivateMahasiswaKabupaten = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -273,9 +274,9 @@ const LesPrivateMahasiswaKabupaten = () => {
                 "@context": "https://schema.org",
                 "@type": "EducationalOrganization",
                 "name": "Matrix Tutoring",
-                "description": "Les Privat Mahasiswa terbaik di Kabupaten ${nameCountry}. Fokus bimbingan skripsi, tugas kuliah, dan ujian untuk semua jurusan. Tutor profesional, metode fleksibel, bisa online atau datang ke rumah.",
-                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-mahasiswa-terbaik/kabupaten/${kabupatenSlug}",
-                "areaServed": "Kabupaten ${nameCountry}",
+                "description": "Les Privat Mahasiswa terbaik di Kabupaten ${jsonEscape(nameCountry)}. Fokus bimbingan skripsi, tugas kuliah, dan ujian untuk semua jurusan. Tutor profesional, metode fleksibel, bisa online atau datang ke rumah.",
+                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-mahasiswa-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}",
+                "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
                 "sameAs": [
                             "https://www.instagram.com/matrixtutoring.id",
                             "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -286,7 +287,7 @@ const LesPrivateMahasiswaKabupaten = () => {
                            "name": "Matrix Tutoring",
                            "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
                           },
-                "keywords": "les privat mahasiswa Kabupaten ${nameCountry}, bimbingan skripsi Kabupaten ${nameCountry}, tutor tugas kuliah Kabupaten ${nameCountry}, guru datang ke rumah mahasiswa, les online mahasiswa Kabupaten ${nameCountry}, bimbel mahasiswa semua jurusan, bimbingan tugas akhir Kabupaten ${nameCountry}, belajar skripsi cepat Kabupaten ${nameCountry}"
+                "keywords": "les privat mahasiswa Kabupaten ${jsonEscape(nameCountry)}, bimbingan skripsi Kabupaten ${jsonEscape(nameCountry)}, tutor tugas kuliah Kabupaten ${jsonEscape(nameCountry)}, guru datang ke rumah mahasiswa, les online mahasiswa Kabupaten ${jsonEscape(nameCountry)}, bimbel mahasiswa semua jurusan, bimbingan tugas akhir Kabupaten ${jsonEscape(nameCountry)}, belajar skripsi cepat Kabupaten ${jsonEscape(nameCountry)}"
                  }
               ]
             }

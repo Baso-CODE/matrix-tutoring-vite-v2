@@ -33,6 +33,7 @@ import FlowPembelajaranBahasa from "../components/FlowPembelajaranBahasa/FlowPem
 import LanguageOptions from "../components/LanguageOptions/LanguageOptions";
 import ProgaramInsenstifBahasa from "../components/ProgaramInsenstifBahasa/ProgaramInsenstifBahasa";
 import ProgaramLesPrivatBahasa from "../components/ProgaramLesPrivatBahasa/ProgaramLesPrivatBahasa";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -229,7 +230,7 @@ const LesPrivateBahasaKabupaten = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -251,8 +252,8 @@ const LesPrivateBahasaKabupaten = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -261,9 +262,9 @@ const LesPrivateBahasaKabupaten = () => {
                 "@context": "https://schema.org",
                 "@type": "EducationalOrganization",
                 "name": "Matrix Tutoring",
-                "description": "Les Privat Bahasa Asing & Inggris terbaik di Kabupaten ${nameCountry}. Kursus Bahasa Inggris, Korea, Jepang, Mandarin, dan Arab. Bimbingan TOEFL, IELTS, dan percakapan dengan tutor profesional. Bisa online atau guru datang ke rumah.",
-                "url": "https://lesprivat.bimbelmatrix.com/kursus-bahasa-asing-terbaik/kabupaten/${kabupatenSlug}",
-                "areaServed": "Kabupaten ${nameCountry}",
+                "description": "Les Privat Bahasa Asing & Inggris terbaik di Kabupaten ${jsonEscape(nameCountry)}. Kursus Bahasa Inggris, Korea, Jepang, Mandarin, dan Arab. Bimbingan TOEFL, IELTS, dan percakapan dengan tutor profesional. Bisa online atau guru datang ke rumah.",
+                "url": "https://lesprivat.bimbelmatrix.com/kursus-bahasa-asing-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}",
+                "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
                 "sameAs": [
                 "https://www.instagram.com/matrixtutoring.id",
                 "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -274,29 +275,29 @@ const LesPrivateBahasaKabupaten = () => {
                 "name": "Matrix Tutoring",
                 "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
                     },
-                "keywords": "les privat bahasa Inggris Kabupaten ${nameCountry}, kursus TOEFL Kabupaten ${nameCountry}, kursus IELTS Kabupaten ${nameCountry}, les bahasa Korea Kabupaten ${nameCountry}, les bahasa Jepang Kabupaten ${nameCountry}, les Mandarin Kabupaten ${nameCountry}, guru bahasa asing datang ke rumah, kursus bahasa asing online Kabupaten ${nameCountry}, les grammar dan speaking Kabupaten ${nameCountry}, bimbel bahasa Inggris profesional"
+                "keywords": "les privat bahasa Inggris Kabupaten ${jsonEscape(nameCountry)}, kursus TOEFL Kabupaten ${jsonEscape(nameCountry)}, kursus IELTS Kabupaten ${jsonEscape(nameCountry)}, les bahasa Korea Kabupaten ${jsonEscape(nameCountry)}, les bahasa Jepang Kabupaten ${jsonEscape(nameCountry)}, les Mandarin Kabupaten ${jsonEscape(nameCountry)}, guru bahasa asing datang ke rumah, kursus bahasa asing online Kabupaten ${jsonEscape(nameCountry)}, les grammar dan speaking Kabupaten ${jsonEscape(nameCountry)}, bimbel bahasa Inggris profesional"
                 },
 
                 {
                   "@type": "WebPage",
-                  "@id": "${canonicalUrl}#webpage",
-                  "url": "${canonicalUrl}",
-                  "name": "Les Privat Bahasa Asing Kabupaten ${nameCountry} | Matrix Tutoring",
+                  "@id": "${jsonEscape(canonicalUrl)}#webpage",
+                  "url": "${jsonEscape(canonicalUrl)}",
+                  "name": "Les Privat Bahasa Asing Kabupaten ${jsonEscape(nameCountry)} | Matrix Tutoring",
                   "inLanguage": "id-ID",
-                  "description": "Matrix Tutoring menghadirkan Les Privat Bahasa Asing (Inggris, Korea, Jepang, Mandarin, dll) terbaik di Kabupaten ${nameCountry}. Program intensif untuk meningkatkan TOEFL, IELTS, atau kemampuan percakapan.",
+                  "description": "Matrix Tutoring menghadirkan Les Privat Bahasa Asing (Inggris, Korea, Jepang, Mandarin, dll) terbaik di Kabupaten ${jsonEscape(nameCountry)}. Program intensif untuk meningkatkan TOEFL, IELTS, atau kemampuan percakapan.",
                   "isPartOf": { "@id": "${baseUrl}" },
-                  "about": { "@id": "${canonicalUrl}#organization" },
+                  "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                   "mainEntity": {
                     "@type": "Service",
-                    "name": "Les Privat Bahasa Asing di Kabupaten ${nameCountry}",
-                    "provider": { "@id": "${canonicalUrl}#organization" },
+                    "name": "Les Privat Bahasa Asing di Kabupaten ${jsonEscape(nameCountry)}",
+                    "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                     "serviceType": "Kursus Bahasa Asing",
-                    "areaServed": "Kabupaten ${nameCountry}",
+                    "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
                     "offers": {
                       "@type": "Offer",
                       "priceCurrency": "IDR",
                       "availability": "https://schema.org/InStock",
-                      "url": "${canonicalUrl}"
+                      "url": "${jsonEscape(canonicalUrl)}"
                     }
                   }
                 },
@@ -304,19 +305,19 @@ const LesPrivateBahasaKabupaten = () => {
 
                 {
                   "@type": "FAQPage",
-                  "@id": "${canonicalUrl}#faq",
+                  "@id": "${jsonEscape(canonicalUrl)}#faq",
                   "mainEntity": [
                     {
                       "@type": "Question",
-                      "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kabupaten ${nameCountry} untuk kursus Bahasa Asing?",
+                      "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kabupaten ${jsonEscape(nameCountry)} untuk kursus Bahasa Asing?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${nameCountry} untuk belajar berbagai Bahasa Asing. Jadwal bisa disesuaikan dengan kebutuhan belajar Anda."
+                        "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${jsonEscape(nameCountry)} untuk belajar berbagai Bahasa Asing. Jadwal bisa disesuaikan dengan kebutuhan belajar Anda."
                       }
                     },
                     {
                       "@type": "Question",
-                      "name": "Apakah tersedia les privat online untuk Bahasa Asing (misalnya TOEFL/IELTS) di Kabupaten ${nameCountry}?",
+                      "name": "Apakah tersedia les privat online untuk Bahasa Asing (misalnya TOEFL/IELTS) di Kabupaten ${jsonEscape(nameCountry)}?",
                       "acceptedAnswer": {
                         "@type": "Answer",
                         "text": "Tentu. Matrix Tutoring menyediakan layanan les privat Bahasa Asing, termasuk persiapan TOEFL dan IELTS, secara online dengan guru profesional dan sistem belajar interaktif."
