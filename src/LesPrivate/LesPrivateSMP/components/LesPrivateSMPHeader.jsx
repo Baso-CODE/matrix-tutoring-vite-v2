@@ -15,9 +15,9 @@ const LesPrivateSMPHeader = ({ location }) => {
           />
         </div>
 
-        <h1 id="bimbel-les-privat-smp-terbaik">
+        <h2 id="bimbel-les-privat-smp-terbaik">
           Les Privat SMP – Guru Les Privat SMP ke Rumah dan Bimbel Online
-        </h1>
+        </h2>
         <p>
           Guru privat SMP datang ke rumah – Les Privat Matrix memberikan layanan
           les privat SMP untuk semua mata pelajaran, baik untuk kurikulum

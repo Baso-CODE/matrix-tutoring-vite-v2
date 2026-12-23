@@ -6,7 +6,10 @@
   margin-bottom: 20px;
 }
 
-.centered-content-lesPrivate-sma h1 {
+.centered-content-lesPrivate-sma h2#bimbel-les-privat-sma-terbaik {
+  margin-top: 0;
+  border-left: 0;
+  padding-left: 0;
   font-size: 1.4rem;
   font-family: "Poppins", sans-serif;
   font-weight: 700;
@@ -54,7 +57,7 @@
 
 /* Media Queries for Responsiveness */
 @media (max-width: 1024px) {
-  .centered-content-lesPrivate-sma h1 {
+  .centered-content-lesPrivate-sma h2#bimbel-les-privat-sma-terbaik {
     font-size: 1.25rem;
   }
 
@@ -72,7 +75,7 @@
 }
 
 @media (max-width: 768px) {
-  .centered-content-lesPrivate-sma h1 {
+  .centered-content-lesPrivate-sma h2#bimbel-les-privat-sma-terbaik {
     font-size: 1.2rem;
     text-align: start;
   }
@@ -87,7 +90,7 @@
 }
 
 @media (max-width: 480px) {
-  .centered-content-lesPrivate-sma h1 {
+  .centered-content-lesPrivate-sma h2#bimbel-les-privat-sma-terbaik {
     font-size: 1.15rem;
     line-height: 27px;
     text-align: start;

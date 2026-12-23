@@ -97,9 +97,9 @@ const Homepage = () => {
           property="og:image"
           content="https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
         />
-        <meta property="og:url" content={window.location.href} />
+        <meta property="og:url" content="https://lesprivat.bimbelmatrix.com/" />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href={window.location.href} />
+        <link rel="canonical" href="https://lesprivat.bimbelmatrix.com/" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:image"

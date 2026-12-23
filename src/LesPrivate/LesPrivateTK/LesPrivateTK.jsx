@@ -81,7 +81,7 @@ const items = [
 
 const LesPrivateTK = () => {
   const programName = "TK";
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-tk-terbaik`;
 
   // Judul dan Deskripsi yang Optimal dengan brand "Matrix Tutoring"

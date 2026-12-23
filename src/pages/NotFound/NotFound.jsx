@@ -1,4 +1,5 @@
 import { ArrowLeft, Home, SearchX } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import "./NotFound.css";
 
@@ -7,6 +8,11 @@ const NotFound = () => {
 
   return (
     <main className="not-found-page">
+      <Helmet>
+        <title>404 - Halaman Tidak Ditemukan | Matrix Tutoring</title>
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
+
       <div className="not-found-orb not-found-orb-one" />
       <div className="not-found-orb not-found-orb-two" />
       <div className="not-found-orb not-found-orb-three" />

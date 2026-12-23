@@ -146,7 +146,7 @@ const LesPrivateSBMPTNKelurahan = () => {
   const heroImageSrc =
     heroData?.image || "https://lesprivat.bimbelmatrix.com/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
 
   const canonicalUrl = `${baseUrl}/bimbingan-snbt-utbk-terbaik/kelurahan/${kelurahanSlug}`;
 
@@ -277,7 +277,7 @@ const LesPrivateSBMPTNKelurahan = () => {
                   "name": "Matrix Tutoring",
                   "description": "Bimbel dan Les Privat SNBT UTBK 2027 di Kelurahan ${jsonEscape(nameCountry)} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
                   "url": "https://lesprivat.bimbelmatrix.com/bimbingan-snbt-utbk-terbaik/kelurahan/${jsonEscape(nameCountry)}",
-                  "areaServed":  Kelurahan ${jsonEscape(nameCountry)}",
+                  "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                   "sameAs": [
                     "https://www.instagram.com/matrixtutoring.id",
                     "https://www.tiktok.com/@lesprivatmatrix.com",

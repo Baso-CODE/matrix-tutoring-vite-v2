@@ -13,10 +13,10 @@ const LesPrivateBahasaHeader = () => {
             alt="Les Privat Bahasa"
           />
         </div>{" "}
-        <h1 id="les-privat-bahasa">
+        <h2 id="les-privat-bahasa">
           Guru Privat Bahasa Asing dan BIPA untuk Anak dan Dewasa – Les Privat
           Inggris Conversation dan Bahasa Asing
-        </h1>
+        </h2>
         <p>
           Anda sedang mencari guru les privat bahasa Mandarin (Cina) ke rumah
           untuk orang dewasa? Atau sedang membutuhkan les privat bahasa Inggris

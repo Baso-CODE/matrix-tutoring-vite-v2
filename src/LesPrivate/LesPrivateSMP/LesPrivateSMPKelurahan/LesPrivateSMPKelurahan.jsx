@@ -256,7 +256,7 @@ const LesPrivateSMPKelurahan = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${baseUrl}/bimbel-les-privat-smp-terbaik", // URL program utama
+                        "@id": "${baseUrl}/bimbel-les-privat-smp-terbaik",
                         "name": "Les Privat ${programName}"
                       }
                     },

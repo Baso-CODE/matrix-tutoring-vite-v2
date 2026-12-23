@@ -30,13 +30,16 @@ const AboutUsLesPrivate = () => {
         />
         <meta
           property="og:image"
-          content="https://apps.bimbelmatrix.com/images/about-us/hero-about.png"
+          content="https://lesprivat.bimbelmatrix.com/images/about-us/hero-about.png"
         />
-        <meta property="og:url" content={window.location.href} />
+        <meta
+          property="og:url"
+          content="https://lesprivat.bimbelmatrix.com/tentang-kami"
+        />
         <meta property="og:type" content="website" />
         <link
           rel="canonical"
-          href="/https://apps.bimbelmatrix.com/tentang-kami"
+          href="https://lesprivat.bimbelmatrix.com/tentang-kami"
         />
       </Helmet>
 

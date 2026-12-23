@@ -5,6 +5,7 @@ import "./App.css";
 // ✅ Komponen layout — tidak di-lazy (selalu tampil)
 import Floatingcta from "./Components/FloatingCta/Floatingcta";
 import MatrixFooterV2 from "./Components/MatrixFooterV2/MatrixFooterV2";
+import RouteCanonical from "./helper/seo/RouteCanonical";
 import BottomNavigationBar from "./helper/Navbar/BottomNavigationBar/BottomNavigationBar";
 import Nav from "./helper/Navbar/Nav/Nav";
 import ProgramModal from "./helper/Navbar/ProgramModal/ProgramModal";
@@ -245,6 +246,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
+      <RouteCanonical />
       <Nav />
       <main>
         <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>

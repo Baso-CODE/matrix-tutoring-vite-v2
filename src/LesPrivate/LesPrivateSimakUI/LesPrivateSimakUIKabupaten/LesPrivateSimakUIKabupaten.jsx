@@ -148,7 +148,7 @@ const LesPrivateSimakUIKabupaten = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   // Canonical URL untuk halaman kabupaten
   const canonicalUrl = `${baseUrl}/bimbingan-simak-ui-terbaik/kabupaten/${kabupatenSlug}`;
 

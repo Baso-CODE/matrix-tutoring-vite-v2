@@ -15,10 +15,10 @@ const LesPrivateMahasiswaHeader = ({ location }) => {
             className="img-lesPrivate"
           />
         </div>
-        <h1 id="bimbel-les-privat-mahasiswa-terbaik">
+        <h2 id="bimbel-les-privat-mahasiswa-terbaik">
           Les Privat Mahasiswa – Guru Les Privat Mata Kuliah Jurusan dan
           Universitas
-        </h1>
+        </h2>
         <p>
           Les Privat Mahasiswa | Guru Privat untuk Mahasiswa di Jakarta Bogor
           Depok Tangerang Tangsel Bekasi Bintaro & BSD, (Matematika Teknik |

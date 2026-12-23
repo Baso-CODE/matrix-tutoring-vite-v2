@@ -90,7 +90,7 @@ const items = [
   },
 ];
 const LesPrivateBahasa = () => {
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/kursus-bahasa-asing-terbaik`;
 
   const ogImage =
@@ -191,7 +191,7 @@ const LesPrivateBahasa = () => {
                       }
                     }
                   ]
-                },
+                }
                
               ]
             }

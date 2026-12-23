@@ -5,7 +5,10 @@
   margin-top: 20px;
 }
 
-.centered-content-lesPrivate-bahasa h1 {
+.centered-content-lesPrivate-bahasa h2#les-privat-bahasa {
+  margin-top: 0;
+  border-left: 0;
+  padding-left: 0;
   font-family: "Poppins", sans-serif;
   font-weight: 700;
   font-size: 1.6rem;
@@ -51,7 +54,7 @@
 
 /* Media Queries for Responsiveness */
 @media (max-width: 1024px) {
-  .centered-content-lesPrivate-bahasa h1 {
+  .centered-content-lesPrivate-bahasa h2#les-privat-bahasa {
     font-size: 1.6rem;
   }
 
@@ -69,7 +72,7 @@
 }
 
 @media (max-width: 768px) {
-  .centered-content-lesPrivate-bahasa h1 {
+  .centered-content-lesPrivate-bahasa h2#les-privat-bahasa {
     font-size: 1.3rem;
   }
 
