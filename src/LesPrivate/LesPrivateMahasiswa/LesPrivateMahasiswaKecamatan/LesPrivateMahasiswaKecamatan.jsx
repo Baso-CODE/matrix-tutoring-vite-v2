@@ -145,7 +145,7 @@ const LesPrivateMahasiswaKecamatan = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
 
   // Canonical URL untuk halaman kecamatan
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-mahasiswa-terbaik/kecamatan/${kecamatanSlug}`;

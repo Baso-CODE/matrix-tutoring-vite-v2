@@ -90,7 +90,7 @@ const items = [
   },
 ];
 const LesPrivateSMA = () => {
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-sma-terbaik`;
 
   const programName = "SMA"; // Nama program yang digunakan

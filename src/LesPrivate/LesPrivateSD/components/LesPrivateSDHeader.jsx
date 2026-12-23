@@ -14,9 +14,9 @@ const LesPrivateSDHeader = ({ location }) => {
           />
         </div>
 
-        <h1 id="bimbel-les-privat-sd-terbaik">
+        <h2 id="bimbel-les-privat-sd-terbaik">
           Les Privat SD – Guru Les Privat SD ke Rumah dan Bimbel Online
-        </h1>
+        </h2>
         <p>
           Guru Les Privat SD – Penerapan sistem belajar PJJ berdampak pada
           kesibukan orangtua yang bertambah selama di rumah. Anak akan meminta

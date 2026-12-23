@@ -13,7 +13,7 @@ const LesPrivateTKAHeader = ({ location }) => {
             loading="lazy"
           />
         </div>
-        <h1 id="les-privat-tka">Les Privat TKA (Tes Kompetensi Akademik)</h1>
+        <h2 id="les-privat-tka">Les Privat TKA (Tes Kompetensi Akademik)</h2>
         <p>
           Guru les privat persiapan Tes Kompetensi Akademik (TKA), khususnya
           pada bagian Literasi dan Numerasi yang menjadi fokus Asesmen Nasional.

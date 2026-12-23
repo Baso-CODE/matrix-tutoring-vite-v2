@@ -148,7 +148,7 @@ const LesPrivateTKAKota = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   // Canonical URL untuk halaman kota
   const canonicalUrl = `${baseUrl}/bimbel-tka-tes-kemampuan-akademik/kota/${kotaSlug}`;
 
@@ -295,7 +295,7 @@ const LesPrivateTKAKota = () => {
             "contactType": "Customer Service",
             "areaServed": "ID",
             "availableLanguage": ["Indonesian", "English"]
-          }
+          },
           "keywords": "les privat TKA Kota ${jsonEscape(nameCountry)}, bimbel TKA Terbaik Kota ${jsonEscape(nameCountry)}, les persiapan UTBK Kota ${jsonEscape(nameCountry)}, guru datang ke rumah TKA, les TKA online Kota ${jsonEscape(nameCountry)}, bimbingan belajar masuk PTN"
         },
           

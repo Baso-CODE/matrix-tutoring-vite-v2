@@ -13,9 +13,9 @@ const LesPrivateTKHeader = ({ location }) => {
             alt={`Image Header Les Privat TK – Guru Les Privat Calistung di ${location} - Matrix Tutoring`}
           />
         </div>
-        <h1 id="bimbel-les-privat-tk-terbaik">
+        <h2 id="bimbel-les-privat-tk-terbaik">
           Les Privat TK – Guru Les Privat Calistung
-        </h1>
+        </h2>
         <p className="">
           Les Privat TK – Guru TK datang ke rumah siswa di Jabodetabek mengajari
           anak TK/Paud (usia 3-7 tahun). Les privat untuk mengajari buah hati

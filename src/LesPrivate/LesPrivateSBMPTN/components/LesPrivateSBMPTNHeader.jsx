@@ -17,9 +17,9 @@ const LesPrivateSBMPTNHeader = () => {
           />
         </div>
 
-        <h1 id="bimbingan-snbt-utbk-terbaik">
+        <h2 id="bimbingan-snbt-utbk-terbaik">
           Les Privat SBMPTN – Les Online dan Guru Datang ke Rumah
-        </h1>
+        </h2>
         <p>
           Guru Les Privat SBMPTN – Seleksi Bersama Masuk Perguruan Tinggi Negeri
           di Jakarta, Bogor, Depok, Tangsel, Tangerang, Bekasi, Bintaro, BSD,

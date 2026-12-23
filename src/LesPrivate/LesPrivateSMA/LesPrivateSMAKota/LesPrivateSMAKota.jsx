@@ -142,7 +142,7 @@ const LesPrivateSMAKota = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
 
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-sma-terbaik/kota/${kotaSlug}`;
 

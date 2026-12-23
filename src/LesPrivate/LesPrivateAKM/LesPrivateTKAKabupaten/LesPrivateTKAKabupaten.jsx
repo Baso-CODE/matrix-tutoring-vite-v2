@@ -277,7 +277,7 @@ const LesPrivateTKAKabupaten = () => {
               "https://www.instagram.com/matrixtutoring.id",
               "https://www.tiktok.com/@lesprivatmatrix.com",
               "https://www.facebook.com/matrixtutoring"
-                 ]
+                 ],
 
               "brand": {
               "@type": "Brand",
@@ -290,7 +290,7 @@ const LesPrivateTKAKabupaten = () => {
               "contactType": "Customer Service",
               "areaServed": "ID",
               "availableLanguage": ["Indonesian", "English"]
-                 }
+                 },
               "keywords": "les privat TKA Kabupaten ${jsonEscape(nameCountry)}, bimbel TKA Terbaik Kabupaten ${jsonEscape(nameCountry)}, les persiapan UTBK Kabupaten ${jsonEscape(nameCountry)}, guru datang ke rumah TKA, les TKA online Kabupaten ${jsonEscape(nameCountry)}, bimbingan belajar masuk PTN"
               },
 

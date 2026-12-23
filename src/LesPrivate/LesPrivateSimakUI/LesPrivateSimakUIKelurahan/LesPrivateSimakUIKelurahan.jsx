@@ -142,7 +142,7 @@ const LesPrivateSimakUIKelurahan = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
 
   const canonicalUrl = `${baseUrl}/bimbingan-simak-ui-terbaik/kelurahan/${kelurahanSlug}`;
 

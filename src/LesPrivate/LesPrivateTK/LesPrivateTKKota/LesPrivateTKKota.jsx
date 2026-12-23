@@ -241,7 +241,7 @@ const LesPrivateTKKota = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${baseUrl}/bimbel-les-privat-tk-terbaik", // URL program utama
+                        "@id": "${baseUrl}/bimbel-les-privat-tk-terbaik",
                         "name": "Les Privat ${programName}"
                       }
                     },
@@ -249,7 +249,7 @@ const LesPrivateTKKota = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${jsonEscape(canonicalUrl)}", // URL untuk halaman kota ini
+                        "@id": "${jsonEscape(canonicalUrl)}",
                         "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }

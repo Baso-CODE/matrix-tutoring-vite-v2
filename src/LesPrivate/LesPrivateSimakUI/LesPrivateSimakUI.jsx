@@ -90,7 +90,7 @@ const items = [
 ];
 
 const LesPrivateSimakUI = () => {
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/bimbingan-simak-ui-terbaik`;
 
   const programName = "SIMAK UI"; // Nama program yang digunakan

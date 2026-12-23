@@ -262,7 +262,7 @@ const LesPrivateTKAKelurahan = () => {
                       }
                     }
                   ]
-                }
+                },
 
             {
               "@context": "https://schema.org",
@@ -275,7 +275,7 @@ const LesPrivateTKAKelurahan = () => {
               "https://www.instagram.com/matrixtutoring.id",
               "https://www.tiktok.com/@lesprivatmatrix.com",
               "https://www.facebook.com/matrixtutoring"
-                ]
+                ],
               "brand": {
               "@type": "Brand",
               "name": "Matrix Tutoring",
@@ -287,7 +287,7 @@ const LesPrivateTKAKelurahan = () => {
               "contactType": "Customer Service",
               "areaServed": "ID",
               "availableLanguage": ["Indonesian", "English"]
-                 }
+                 },
               "keywords": "les privat TKA Kelurahan ${jsonEscape(nameCountry)}, bimbel TKA Terbaik Kelurahan ${jsonEscape(nameCountry)}, les persiapan UTBK Kelurahan ${jsonEscape(nameCountry)}, guru datang ke rumah TKA, les TKA online Kelurahan ${jsonEscape(nameCountry)}, bimbingan belajar masuk PTN"
               },
 

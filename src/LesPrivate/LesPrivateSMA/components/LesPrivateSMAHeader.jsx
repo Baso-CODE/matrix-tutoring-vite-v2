@@ -4,9 +4,9 @@ const LesPrivateSMAHeader = () => {
   return (
     <section className="container-all">
       <section className="centered-content-lesPrivate-sma">
-        <h1 id="bimbel-les-privat-sma-terbaik">
+        <h2 id="bimbel-les-privat-sma-terbaik">
           Les Privat SMA – Guru Les Privat SMA ke Rumah dan Bimbel Online
-        </h1>
+        </h2>
         <p>
           Guru Les Privat SMA – Bagi orangtua yang memiliki anak yang sudah
           duduk di bangku SMA setidaknya pernah atau sering mengirimkan anak

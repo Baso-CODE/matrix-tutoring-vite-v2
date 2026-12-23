@@ -87,7 +87,7 @@ const items = [
   },
 ];
 const LesPrivateTKA = () => {
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/bimbel-tka-tes-kemampuan-akademik`;
 
   const ogImage =

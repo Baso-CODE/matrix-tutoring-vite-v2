@@ -143,7 +143,7 @@ const LesPrivateSMAKabupaten = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   // Canonical URL untuk halaman kabupaten
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-sma-terbaik/kabupaten/${kabupatenSlug}`;
 
@@ -264,7 +264,7 @@ const LesPrivateSMAKabupaten = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${baseUrl}/bimbel-les-privat-sma-terbaik", // URL program utama
+                        "@id": "${baseUrl}/bimbel-les-privat-sma-terbaik",
                         "name": "Les Privat ${programName}"
                       }
                     },
@@ -272,7 +272,7 @@ const LesPrivateSMAKabupaten = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${baseUrl}/bimbel-les-privat-sma-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}", // URL kota induk
+                        "@id": "${baseUrl}/bimbel-les-privat-sma-terbaik/kabupaten/${jsonEscape(kabupatenSlug)}",
                         "name": "Les Privat ${programName} di ${jsonEscape(nameCountry)}"
                       }
                     }

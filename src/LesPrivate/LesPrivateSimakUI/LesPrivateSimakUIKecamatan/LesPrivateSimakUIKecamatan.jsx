@@ -146,7 +146,7 @@ const LesPrivateSimakUIKecamatan = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   // Canonical URL untuk halaman kecamatan
   const canonicalUrl = `${baseUrl}/bimbingan-simak-ui-terbaik/kecamatan/${kecamatanSlug}`;
 
@@ -263,7 +263,7 @@ const LesPrivateSimakUIKecamatan = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${baseUrl}/bimbingan-simak-ui-terbaik", // URL program utama
+                        "@id": "${baseUrl}/bimbingan-simak-ui-terbaik",
                         "name": "Les Privat ${programName}"
                       }
                     },

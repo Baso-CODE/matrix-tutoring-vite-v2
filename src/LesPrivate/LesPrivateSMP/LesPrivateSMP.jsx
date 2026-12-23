@@ -83,7 +83,7 @@ const items = [
 
 const LesPrivateSMP = () => {
   const programName = "SMP";
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-smp-terbaik`;
 
   const pageTitle = `📚 Les Privat SMP Terbaik #1 di Indonesia | Matrix Tutoring`;

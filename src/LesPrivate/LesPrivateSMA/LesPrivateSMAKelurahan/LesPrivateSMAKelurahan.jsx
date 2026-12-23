@@ -140,7 +140,7 @@ const LesPrivateSMAKelurahan = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   // Canonical URL untuk halaman kelurahan
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-sma-terbaik/kelurahan/${kelurahanSlug}`;
 
@@ -261,7 +261,7 @@ const LesPrivateSMAKelurahan = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${baseUrl}/bimbel-les-privat-sma-terbaik", // URL program utama
+                        "@id": "${baseUrl}/bimbel-les-privat-sma-terbaik",
                         "name": "Les Privat ${programName}"
                       }
                     },

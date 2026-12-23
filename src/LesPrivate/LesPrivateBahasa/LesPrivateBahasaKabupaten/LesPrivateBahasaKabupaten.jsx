@@ -142,7 +142,7 @@ const LesPrivateBahasaKabupaten = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/kursus-bahasa-asing-terbaik/kabupaten/${kabupatenSlug}`;
 
   // Meta tag untuk Les Privat Bahasa Asing & Inggris

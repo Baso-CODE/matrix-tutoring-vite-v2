@@ -144,7 +144,7 @@ const LesPrivateBahasaKelurahan = () => {
     heroData?.image ||
     "https://lesprivat.bimbelmatrix.com/images/DSIKON_BULANAN.webp";
 
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   // Canonical URL untuk halaman kelurahan
   const canonicalUrl = `${baseUrl}/kursus-bahasa-asing-terbaik/kelurahan/${kelurahanSlug}`;
 

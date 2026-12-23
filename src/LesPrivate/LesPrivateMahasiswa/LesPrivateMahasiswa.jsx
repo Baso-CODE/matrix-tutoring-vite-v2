@@ -91,7 +91,7 @@ const items = [
 ];
 
 const LesPrivateMahasiswa = () => {
-  const baseUrl = "https://lesprivat.bimbelmatrix.com/";
+  const baseUrl = "https://lesprivat.bimbelmatrix.com";
   const canonicalUrl = `${baseUrl}/bimbel-les-privat-mahasiswa-terbaik`;
 
   const pageTitle = `🎓 Les Privat Mahasiswa Terbaik #1 di Indonesia | Matrix Tutoring`;

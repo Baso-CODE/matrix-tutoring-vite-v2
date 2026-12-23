@@ -265,7 +265,7 @@ const LesPrivateTKAKecamatan = () => {
                       }
                     }
                   ]
-                }
+                },
                   {
               "@context": "https://schema.org",
               "@type": "EducationalOrganization",
@@ -277,7 +277,7 @@ const LesPrivateTKAKecamatan = () => {
               "https://www.instagram.com/matrixtutoring.id",
               "https://www.tiktok.com/@lesprivatmatrix.com",
               "https://www.facebook.com/matrixtutoring"
-                ]
+                ],
               "brand": {
               "@type": "Brand",
               "name": "Matrix Tutoring",
@@ -289,7 +289,7 @@ const LesPrivateTKAKecamatan = () => {
               "contactType": "Customer Service",
               "areaServed": "ID",
               "availableLanguage": ["Indonesian", "English"]
-                 }
+                 },
               "keywords": "les privat TKA Kecamatan ${jsonEscape(nameCountry)}, bimbel TKA Terbaik Kecamatan ${jsonEscape(nameCountry)}, les persiapan UTBK Kecamatan ${jsonEscape(nameCountry)}, guru datang ke rumah TKA, les TKA online Kecamatan ${jsonEscape(nameCountry)}, bimbingan belajar masuk PTN"
               }, 
 
