@@ -37,6 +37,7 @@ import SBMPTNFlow from "../components/SBMPTNFlow";
 import SistemBelajarSNBT from "../components/SistemBelajarSNBT/SistemBelajarSNBT";
 import TestimoniWaSNBT from "../components/TestimoniWaSNBT/TestimoniWaSNBT";
 import WhyChooseSBMPTN from "../components/WhyChooseSBMPTN/WhyChooseSBMPTN";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -247,7 +248,7 @@ const LesPrivateSBMPTNKabupaten = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -270,8 +271,8 @@ const LesPrivateSBMPTNKabupaten = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -280,9 +281,9 @@ const LesPrivateSBMPTNKabupaten = () => {
                 { 
                   "@type": "EducationalOrganization",
                   "name": "Matrix Tutoring",
-                  "description": "Bimbel dan Les Privat SNBT UTBK 2027 di Kabupaten ${nameCountry} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
-                  "url": "https://lesprivat.bimbelmatrix.com/bimbingan-snbt-utbk-terbaik/kabupaten/${nameCountry}",
-                  "areaServed": "Kabupaten ${nameCountry}",
+                  "description": "Bimbel dan Les Privat SNBT UTBK 2027 di Kabupaten ${jsonEscape(nameCountry)} dengan tutor berpengalaman dan program intensif menuju PTN favorit.",
+                  "url": "https://lesprivat.bimbelmatrix.com/bimbingan-snbt-utbk-terbaik/kabupaten/${jsonEscape(nameCountry)}",
+                  "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
                   "sameAs": [
                   "https://www.instagram.com/matrixtutoring.id",
                   "https://www.tiktok.com/@lesprivatmatrix.com"
@@ -299,29 +300,29 @@ const LesPrivateSBMPTNKabupaten = () => {
                   "areaServed": "ID",
                   "availableLanguage": ["Indonesian", "English"]
                   },
-                  "keywords": "les privat SNBT UTBK Kabupaten ${nameCountry}, Les Privat Online ${programName} Kabupaten ${nameCountry}, Les Privat Offline ${programName} Kabupaten ${nameCountry}, les bahasa Korea Kabupaten ${nameCountry}, Program Belajar ${programName} Kabupaten ${nameCountry}, Tutor ${programName} Kabupaten ${nameCountry}, Bimbel PTN Kabupaten ${nameCountry}, Persiapan PTN Kabupaten ${nameCountry}, Les Geografi ${programName} Kabupaten ${nameCountry}, Les Ekonomi ${programName} Kabupaten ${nameCountry}"
+                  "keywords": "les privat SNBT UTBK Kabupaten ${jsonEscape(nameCountry)}, Les Privat Online ${programName} Kabupaten ${jsonEscape(nameCountry)}, Les Privat Offline ${programName} Kabupaten ${jsonEscape(nameCountry)}, les bahasa Korea Kabupaten ${jsonEscape(nameCountry)}, Program Belajar ${programName} Kabupaten ${jsonEscape(nameCountry)}, Tutor ${programName} Kabupaten ${jsonEscape(nameCountry)}, Bimbel PTN Kabupaten ${jsonEscape(nameCountry)}, Persiapan PTN Kabupaten ${jsonEscape(nameCountry)}, Les Geografi ${programName} Kabupaten ${jsonEscape(nameCountry)}, Les Ekonomi ${programName} Kabupaten ${jsonEscape(nameCountry)}"
                 },
 
                 {
                   "@type": "WebPage",
-                  "@id": "${canonicalUrl}#webpage",
-                  "url": "${canonicalUrl}",
-                  "name": "Les Privat SNBT UTBK Kabupaten ${nameCountry} | Matrix Tutoring",
+                  "@id": "${jsonEscape(canonicalUrl)}#webpage",
+                  "url": "${jsonEscape(canonicalUrl)}",
+                  "name": "Les Privat SNBT UTBK Kabupaten ${jsonEscape(nameCountry)} | Matrix Tutoring",
                   "inLanguage": "id-ID",
-                  "description": "Matrix Tutoring menghadirkan Les Privat Intensif SNBT UTBK terbaik di Kabupaten ${nameCountry}. Fokus pada materi Tes Skolastik dan Literasi untuk lolos ke PTN favorit Anda.",
+                  "description": "Matrix Tutoring menghadirkan Les Privat Intensif SNBT UTBK terbaik di Kabupaten ${jsonEscape(nameCountry)}. Fokus pada materi Tes Skolastik dan Literasi untuk lolos ke PTN favorit Anda.",
                   "isPartOf": { "@id": "${baseUrl}" },
-                  "about": { "@id": "${canonicalUrl}#organization" },
+                  "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                   "mainEntity": {
                     "@type": "Service",
-                    "name": "Les Privat SNBT UTBK di Kabupaten ${nameCountry}",
-                    "provider": { "@id": "${canonicalUrl}#organization" },
+                    "name": "Les Privat SNBT UTBK di Kabupaten ${jsonEscape(nameCountry)}",
+                    "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                     "serviceType": "Bimbingan SNBT UTBK",
-                    "areaServed": "Kabupaten ${nameCountry}", 
+                    "areaServed": "Kabupaten ${jsonEscape(nameCountry)}",
                     "offers": {
                       "@type": "Offer",
                       "priceCurrency": "IDR",
                       "availability": "https://schema.org/InStock",
-                      "url": "${canonicalUrl}"
+                      "url": "${jsonEscape(canonicalUrl)}"
                     }
                   }
                 },
@@ -329,19 +330,19 @@ const LesPrivateSBMPTNKabupaten = () => {
 
                 {
                   "@type": "FAQPage",
-                  "@id": "${canonicalUrl}#faq",
+                  "@id": "${jsonEscape(canonicalUrl)}#faq",
                   "mainEntity": [
                     {
                       "@type": "Question",
-                      "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kabupaten ${nameCountry} untuk persiapan SNBT UTBK?",
+                      "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kabupaten ${jsonEscape(nameCountry)} untuk persiapan SNBT UTBK?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${nameCountry} untuk fokus pada materi Tes Skolastik dan Literasi SNBT. Jadwal bisa disesuaikan dengan kebutuhan intensif persiapan UTBK."
+                        "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kabupaten ${jsonEscape(nameCountry)} untuk fokus pada materi Tes Skolastik dan Literasi SNBT. Jadwal bisa disesuaikan dengan kebutuhan intensif persiapan UTBK."
                       }
                     },
                     {
                       "@type": "Question",
-                      "name": "Apakah tersedia les privat online untuk persiapan SNBT UTBK di Kabupaten ${nameCountry}?",
+                      "name": "Apakah tersedia les privat online untuk persiapan SNBT UTBK di Kabupaten ${jsonEscape(nameCountry)}?",
                       "acceptedAnswer": {
                         "@type": "Answer",
                         "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SNBT UTBK secara online dengan guru berpengalaman dan sistem belajar interaktif, cocok untuk yang ingin memaksimalkan waktu belajar sebelum ujian."

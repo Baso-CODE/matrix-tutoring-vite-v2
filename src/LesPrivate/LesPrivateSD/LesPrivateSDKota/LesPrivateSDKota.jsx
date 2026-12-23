@@ -33,6 +33,7 @@ import MainSubjectsSD from "../components/MainSubjectsSD/MainSubjectsSD";
 import ProgramLesPrivatSD from "../components/ProgramLesPrivatSD/ProgramLesPrivatSD";
 import ProgramSD from "../components/ProgramSD/ProgramSD";
 import WhyChooseProgramSD from "../components/WhyChooseProgramSD/WhyChooseProgramSD";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -225,7 +226,7 @@ const LesPrivateSDKota = () => {
   "@graph": [
     {
       "@type": "BreadcrumbList",
-      "@id": "${canonicalUrl}#breadcrumb",
+      "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -247,8 +248,8 @@ const LesPrivateSDKota = () => {
           "@type": "ListItem",
           "position": 3,
           "item": {
-            "@id": "${canonicalUrl}",
-            "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+            "@id": "${jsonEscape(canonicalUrl)}",
+            "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
           }
         }
       ]
@@ -256,11 +257,11 @@ const LesPrivateSDKota = () => {
 
     {
       "@type": "EducationalOrganization",
-      "@id": "${canonicalUrl}#organization",
+      "@id": "${jsonEscape(canonicalUrl)}#organization",
       "name": "Matrix Tutoring",
-      "description": "Les Privat SD terbaik di Kota ${nameCountry} bersama guru berpengalaman. Belajar interaktif, kurikulum nasional & internasional, serta program fleksibel untuk anak SD.",
-      "url": "https://lesprivat.bimbelmatrix.com/les-privat-sd-terbaik/kota/${kotaSlug}",
-      "areaServed": "Kota ${nameCountry}",
+      "description": "Les Privat SD terbaik di Kota ${jsonEscape(nameCountry)} bersama guru berpengalaman. Belajar interaktif, kurikulum nasional & internasional, serta program fleksibel untuk anak SD.",
+      "url": "https://lesprivat.bimbelmatrix.com/les-privat-sd-terbaik/kota/${jsonEscape(kotaSlug)}",
+      "areaServed": "Kota ${jsonEscape(nameCountry)}",
       "sameAs": [
         "https://www.instagram.com/matrixtutoring.id",
         "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -278,48 +279,48 @@ const LesPrivateSDKota = () => {
         "areaServed": "ID",
         "availableLanguage": ["Indonesian", "English"]
       },
-      "keywords": "les privat SD Kota ${nameCountry}, bimbel SD Terbaik Kota ${nameCountry}, guru datang ke rumah SD, les Matematika, les SD online Kota ${nameCountry}, bimbingan belajar anak SD"
+      "keywords": "les privat SD Kota ${jsonEscape(nameCountry)}, bimbel SD Terbaik Kota ${jsonEscape(nameCountry)}, guru datang ke rumah SD, les Matematika, les SD online Kota ${jsonEscape(nameCountry)}, bimbingan belajar anak SD"
     },
 
     {
       "@type": "WebPage",
-      "@id": "${canonicalUrl}#webpage",
-      "url": "${canonicalUrl}",
-      "name": "Les Privat SD Kota ${nameCountry} | Matrix Tutoring",
+      "@id": "${jsonEscape(canonicalUrl)}#webpage",
+      "url": "${jsonEscape(canonicalUrl)}",
+      "name": "Les Privat SD Kota ${jsonEscape(nameCountry)} | Matrix Tutoring",
       "inLanguage": "id-ID",
-      "description": "Matrix Tutoring menghadirkan Les Privat SD terbaik di Kota ${nameCountry}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
+      "description": "Matrix Tutoring menghadirkan Les Privat SD terbaik di Kota ${jsonEscape(nameCountry)}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
       "isPartOf": { "@id": "${baseUrl}" },
-      "about": { "@id": "${canonicalUrl}#organization" },
+      "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
       "mainEntity": {
         "@type": "Service",
-        "name": "Les Privat SD di Kota ${nameCountry}",
-        "provider": { "@id": "${canonicalUrl}#organization" },
+        "name": "Les Privat SD di Kota ${jsonEscape(nameCountry)}",
+        "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
         "serviceType": "Les Privat SD",
-        "areaServed": "Kota ${nameCountry}",
+        "areaServed": "Kota ${jsonEscape(nameCountry)}",
         "offers": {
           "@type": "Offer",
           "priceCurrency": "IDR",
           "availability": "https://schema.org/InStock",
-          "url": "${canonicalUrl}"
+          "url": "${jsonEscape(canonicalUrl)}"
          }
        }
      },
 
     {
       "@type": "FAQPage",
-      "@id": "${canonicalUrl}#faq",
+      "@id": "${jsonEscape(canonicalUrl)}#faq",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kota ${nameCountry}?",
+          "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kota ${jsonEscape(nameCountry)}?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${nameCountry}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
+            "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${jsonEscape(nameCountry)}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
           }
         },
         {
           "@type": "Question",
-          "name": "Apakah tersedia les privat online untuk siswa SD di Kota ${nameCountry}?",
+          "name": "Apakah tersedia les privat online untuk siswa SD di Kota ${jsonEscape(nameCountry)}?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SD secara online dengan guru profesional dan sistem belajar interaktif."

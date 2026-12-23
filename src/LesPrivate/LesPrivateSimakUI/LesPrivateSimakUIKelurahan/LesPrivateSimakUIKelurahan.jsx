@@ -33,6 +33,7 @@ import FlowBelajarSimakUI from "../components/FlowBelajarSimakUI/FlowBelajarSima
 import LesPrivateSimakUIHeader from "../components/LesPrivateSimakUIHeader";
 import ProgramSpesialisSimak from "../components/ProgramSpesialisSimak/ProgramSpesialisSimak";
 import WhyShouldYouTake from "../components/WhyShouldYouTake";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 const items = [
   {
     text: "Les Privat Simak UI – Guru Les Privat Simak UI",
@@ -243,7 +244,7 @@ const LesPrivateSimakUIKelurahan = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -265,8 +266,8 @@ const LesPrivateSimakUIKelurahan = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -275,9 +276,9 @@ const LesPrivateSimakUIKelurahan = () => {
                   "@context": "https://schema.org",
                   "@type": "EducationalOrganization",
                   "name": "Matrix Tutoring",
-                  "description": "Les Privat SIMAK UI terbaik di Kelurahan ${nameCountry} dengan guru profesional. Fokus strategi jitu lolos SIMAK UI, materi terstruktur, dan latihan soal intensif. Bisa datang ke rumah atau online, jadwal fleksibel.",
-                  "url": "https://lesprivat.bimbelmatrix.com/bimbingan-simak-ui-terbaik/kelurahan/${kelurahanSlug}",
-                  "areaServed": "Kelurahan ${nameCountry}",
+                  "description": "Les Privat SIMAK UI terbaik di Kelurahan ${jsonEscape(nameCountry)} dengan guru profesional. Fokus strategi jitu lolos SIMAK UI, materi terstruktur, dan latihan soal intensif. Bisa datang ke rumah atau online, jadwal fleksibel.",
+                  "url": "https://lesprivat.bimbelmatrix.com/bimbingan-simak-ui-terbaik/kelurahan/${jsonEscape(kelurahanSlug)}",
+                  "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                   "sameAs": [
                   "https://www.instagram.com/matrixtutoring.id",
                   "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -288,30 +289,30 @@ const LesPrivateSimakUIKelurahan = () => {
                   "name": "Matrix Tutoring",
                   "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
                       },
-                  "keywords": "les privat SIMAK UI Kelurahan ${nameCountry}, bimbel SIMAK UI Kelurahan ${nameCountry}, strategi lolos UI, guru datang ke rumah SIMAK UI, les online SIMAK UI Kelurahan ${nameCountry}, bimbingan intensif SIMAK UI"
+                  "keywords": "les privat SIMAK UI Kelurahan ${jsonEscape(nameCountry)}, bimbel SIMAK UI Kelurahan ${jsonEscape(nameCountry)}, strategi lolos UI, guru datang ke rumah SIMAK UI, les online SIMAK UI Kelurahan ${jsonEscape(nameCountry)}, bimbingan intensif SIMAK UI"
                 },
 
 
                 {
                   "@type": "WebPage",
-                  "@id": "${canonicalUrl}#webpage",
-                  "url": "${canonicalUrl}",
-                  "name": "Les Privat SIMAK UI Kelurahan ${nameCountry} | Matrix Tutoring",
+                  "@id": "${jsonEscape(canonicalUrl)}#webpage",
+                  "url": "${jsonEscape(canonicalUrl)}",
+                  "name": "Les Privat SIMAK UI Kelurahan ${jsonEscape(nameCountry)} | Matrix Tutoring",
                   "inLanguage": "id-ID",
-                  "description": "Matrix Tutoring menghadirkan Les Privat Intensif SIMAK UI terbaik di Kelurahan ${nameCountry}. Fokus pada materi Ujian Tulis UI (Saintek, Soshum, Kemampuan Dasar) dan strategi lolos masuk Universitas Indonesia.",
+                  "description": "Matrix Tutoring menghadirkan Les Privat Intensif SIMAK UI terbaik di Kelurahan ${jsonEscape(nameCountry)}. Fokus pada materi Ujian Tulis UI (Saintek, Soshum, Kemampuan Dasar) dan strategi lolos masuk Universitas Indonesia.",
                   "isPartOf": { "@id": "${baseUrl}" },
-                  "about": { "@id": "${canonicalUrl}#organization" },
+                  "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                   "mainEntity": {
                     "@type": "Service",
-                    "name": "Les Privat SIMAK UI di Kelurahan ${nameCountry}",
-                    "provider": { "@id": "${canonicalUrl}#organization" },
+                    "name": "Les Privat SIMAK UI di Kelurahan ${jsonEscape(nameCountry)}",
+                    "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                     "serviceType": "Bimbingan SIMAK UI",
-                    "areaServed": "Kelurahan ${nameCountry}",
+                    "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                     "offers": {
                       "@type": "Offer",
                       "priceCurrency": "IDR",
                       "availability": "https://schema.org/InStock",
-                      "url": "${canonicalUrl}"
+                      "url": "${jsonEscape(canonicalUrl)}"
                     }
                   }
                 },
@@ -319,19 +320,19 @@ const LesPrivateSimakUIKelurahan = () => {
 
                 {
                   "@type": "FAQPage",
-                  "@id": "${canonicalUrl}#faq",
+                  "@id": "${jsonEscape(canonicalUrl)}#faq",
                   "mainEntity": [
                     {
                       "@type": "Question",
-                      "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kelurahan ${nameCountry} untuk persiapan SIMAK UI?",
+                      "name": "Apakah Matrix Tutoring menyediakan guru privat datang ke rumah di Kelurahan ${jsonEscape(nameCountry)} untuk persiapan SIMAK UI?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kelurahan ${nameCountry} untuk fokus pada materi SIMAK UI. Jadwal bisa disesuaikan dengan kebutuhan intensif persiapan Ujian UI."
+                        "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kelurahan ${jsonEscape(nameCountry)} untuk fokus pada materi SIMAK UI. Jadwal bisa disesuaikan dengan kebutuhan intensif persiapan Ujian UI."
                       }
                     },
                     {
                       "@type": "Question",
-                      "name": "Apakah tersedia les privat online untuk persiapan SIMAK UI di Kelurahan ${nameCountry}?",
+                      "name": "Apakah tersedia les privat online untuk persiapan SIMAK UI di Kelurahan ${jsonEscape(nameCountry)}?",
                       "acceptedAnswer": {
                         "@type": "Answer",
                         "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SIMAK UI secara online dengan guru berpengalaman dan sistem belajar interaktif, cocok untuk yang ingin memaksimalkan waktu belajar sebelum ujian."

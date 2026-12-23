@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { sanitizeInline } from "../../../helper/security/sanitizeHtml";
 import "./AllBlog.css";
 
 const AllBlog = () => {
@@ -49,7 +50,7 @@ const AllBlog = () => {
                 <div className="blog-info">
                   <h2
                     className="blog-title"
-                    dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeInline(post.title.rendered) }}
                   />
                   <div className="blog-meta">
                     <div className="blog-author">

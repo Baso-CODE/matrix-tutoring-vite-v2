@@ -83,7 +83,7 @@ export default function NavMobile({ Menus }) {
                     animate={isClicked ? "enter" : "exit"}
                     variants={subMenuDrawer}
                     className="submenu">
-                    {subMenu.map(({ name, icon: Icon, link }) => (
+                    {subMenu.map(({ name, link }) => (
                       <li key={name} className="sub-menu-item">
                         <Link
                           to={link}

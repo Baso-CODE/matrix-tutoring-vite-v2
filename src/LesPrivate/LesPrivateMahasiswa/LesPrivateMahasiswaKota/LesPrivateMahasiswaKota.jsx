@@ -33,6 +33,7 @@ import LesPrivateMahasiswaHeader from "../components/LesPrivateMahasiswaHeader";
 import PopularCourses from "../components/PopularCourses/PopularCourses";
 import ProgamLesPrivatMahasiswa from "../components/ProgamLesPrivatMahasiswa/ProgamLesPrivatMahasiswa";
 import UniversitySuccessFlow from "../components/UniversitySuccessFlow/UniversitySuccessFlow";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -244,7 +245,7 @@ const LesPrivateMahasiswaKota = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -266,8 +267,8 @@ const LesPrivateMahasiswaKota = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -276,9 +277,9 @@ const LesPrivateMahasiswaKota = () => {
                 "@context": "https://schema.org",
                 "@type": "EducationalOrganization",
                 "name": "Matrix Tutoring",
-                "description": "Les Privat Mahasiswa terbaik di Kota ${nameCountry}. Fokus bimbingan skripsi, tugas kuliah, dan ujian untuk semua jurusan. Tutor profesional, metode fleksibel, bisa online atau datang ke rumah.",
-                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-mahasiswa-terbaik/kota/${kotaSlug}",
-                "areaServed": "Kota ${nameCountry}",
+                "description": "Les Privat Mahasiswa terbaik di Kota ${jsonEscape(nameCountry)}. Fokus bimbingan skripsi, tugas kuliah, dan ujian untuk semua jurusan. Tutor profesional, metode fleksibel, bisa online atau datang ke rumah.",
+                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-mahasiswa-terbaik/kota/${jsonEscape(kotaSlug)}",
+                "areaServed": "Kota ${jsonEscape(nameCountry)}",
                 "sameAs": [
                             "https://www.instagram.com/matrixtutoring.id",
                             "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -289,7 +290,7 @@ const LesPrivateMahasiswaKota = () => {
                            "name": "Matrix Tutoring",
                            "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
                           },
-                "keywords": "les privat mahasiswa ${nameCountry}, bimbingan skripsi ${nameCountry}, tutor tugas kuliah ${nameCountry}, guru datang ke rumah mahasiswa, les online mahasiswa ${nameCountry}, bimbel mahasiswa semua jurusan, bimbingan tugas akhir ${nameCountry}, belajar skripsi cepat ${nameCountry}"
+                "keywords": "les privat mahasiswa ${jsonEscape(nameCountry)}, bimbingan skripsi ${jsonEscape(nameCountry)}, tutor tugas kuliah ${jsonEscape(nameCountry)}, guru datang ke rumah mahasiswa, les online mahasiswa ${jsonEscape(nameCountry)}, bimbel mahasiswa semua jurusan, bimbingan tugas akhir ${jsonEscape(nameCountry)}, belajar skripsi cepat ${jsonEscape(nameCountry)}"
                  }
               ]
             }

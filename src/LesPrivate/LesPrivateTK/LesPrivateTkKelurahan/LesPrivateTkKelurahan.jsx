@@ -35,6 +35,7 @@ import PelajaranCalistungMatrix from "../components/PelajaranCalistungMatrix/Pel
 import ProfileMatrixTutoring from "../components/ProfileMatrixTutoring/ProfileMatrixTutoring";
 import ProgramLesPrivatCalistungLanjutan from "../components/ProgramLesPrivatCalistungLanjutan/ProgramLesPrivatCalistungLanjutan";
 import TutorLesprivatMatrix from "../components/TutorLesprivatMatrix/TutorLesprivatMatrix";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -222,7 +223,7 @@ const LesPrivateTKKelurahan = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -244,8 +245,8 @@ const LesPrivateTKKelurahan = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${baseUrl}/bimbel-les-privat-tk-terbaik/kelurahan/${kelurahanSlug}",
-                        "name": "Les Privat ${programName} di ${nameCountry}"
+                        "@id": "${baseUrl}/bimbel-les-privat-tk-terbaik/kelurahan/${jsonEscape(kelurahanSlug)}",
+                        "name": "Les Privat ${programName} di ${jsonEscape(nameCountry)}"
                       }
                     }
                   ]
@@ -254,9 +255,9 @@ const LesPrivateTKKelurahan = () => {
                     "@context": "https://schema.org",
                     "@type": "EducationalOrganization",
                     "name": "Matrix Tutoring",
-                    "description": "Les Privat TK & Bimbel PAUD terbaik di Kelurahan ${nameCountry} dengan guru profesional. Fokus pengembangan Calistung, PAUD, dan minat belajar anak usia dini. Bisa datang ke rumah atau online, metode interaktif, jadwal fleksibel.",
-                    "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-tk-terbaik/kelurahan/${kelurahanSlug}",
-                    "areaServed": "Kelurahan ${nameCountry}",
+                    "description": "Les Privat TK & Bimbel PAUD terbaik di Kelurahan ${jsonEscape(nameCountry)} dengan guru profesional. Fokus pengembangan Calistung, PAUD, dan minat belajar anak usia dini. Bisa datang ke rumah atau online, metode interaktif, jadwal fleksibel.",
+                    "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-tk-terbaik/kelurahan/${jsonEscape(kelurahanSlug)}",
+                    "areaServed": "Kelurahan ${jsonEscape(nameCountry)}",
                     "sameAs": [
                                 "https://www.instagram.com/matrixtutoring.id",
                                 "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -267,7 +268,7 @@ const LesPrivateTKKelurahan = () => {
                     "name": "Matrix Tutoring",
                     "logo": "https://lesprivat.bimbelmatrix.com/images/whatsapp_footer.webp"
                               },
-                    "keywords": "les privat TK Kelurahan ${nameCountry}, bimbel PAUD Kelurahan ${nameCountry}, guru datang ke rumah TK, les Calistung, les TK online Kelurahan ${nameCountry}, bimbingan belajar anak TK"
+                    "keywords": "les privat TK Kelurahan ${jsonEscape(nameCountry)}, bimbel PAUD Kelurahan ${jsonEscape(nameCountry)}, guru datang ke rumah TK, les Calistung, les TK online Kelurahan ${jsonEscape(nameCountry)}, bimbingan belajar anak TK"
                  }
               ]
             }

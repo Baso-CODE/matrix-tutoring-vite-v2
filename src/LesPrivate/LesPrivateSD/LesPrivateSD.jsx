@@ -31,6 +31,7 @@ import MainSubjectsSD from "./components/MainSubjectsSD/MainSubjectsSD";
 import ProgramLesPrivatSD from "./components/ProgramLesPrivatSD/ProgramLesPrivatSD";
 import ProgramSD from "./components/ProgramSD/ProgramSD";
 import WhyChooseProgramSD from "./components/WhyChooseProgramSD/WhyChooseProgramSD";
+import { jsonEscape } from "../../helper/security/jsonLd";
 
 const items = [
   {
@@ -181,7 +182,7 @@ const LesPrivateSD = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -195,8 +196,8 @@ const LesPrivateSD = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]

@@ -36,6 +36,7 @@ import ProgaramLesPrivatSMA from "../components/ProgaramLesPrivatSMA/ProgaramLes
 import PTNSuccessStrategy from "../components/PTNSuccessStrategy/PTNSuccessStrategy";
 import SolusiLesPrivateSMA from "../components/SolusiLesPrivateSMA/SolusiLesPrivateSMA";
 import WhyMTXImportant from "../components/WhyMTXImportant/WhyMTXImportant";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -245,7 +246,7 @@ const LesPrivateSMAKota = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -267,8 +268,8 @@ const LesPrivateSMAKota = () => {
                       "@type": "ListItem",
                       "position": "3",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]
@@ -277,9 +278,9 @@ const LesPrivateSMAKota = () => {
                 "@context": "https://schema.org",
                 "@type": "EducationalOrganization",
                 "name": "Matrix Tutoring",
-                "description": "Les Privat SMA terbaik di Kota ${nameCountry} dengan guru profesional. Fokus pada persiapan masuk PTN, kedokteran, dan peningkatan prestasi akademik siswa SMA. Jadwal fleksibel, metode belajar efektif, serta bimbingan online & tatap muka.",
-                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-sma-terbaik/kota/${nameCountry}",
-                "areaServed": "Kota ${nameCountry}",
+                "description": "Les Privat SMA terbaik di Kota ${jsonEscape(nameCountry)} dengan guru profesional. Fokus pada persiapan masuk PTN, kedokteran, dan peningkatan prestasi akademik siswa SMA. Jadwal fleksibel, metode belajar efektif, serta bimbingan online & tatap muka.",
+                "url": "https://lesprivat.bimbelmatrix.com/bimbel-les-privat-sma-terbaik/kota/${jsonEscape(nameCountry)}",
+                "areaServed": "Kota ${jsonEscape(nameCountry)}",
                 "sameAs": [
                 "https://www.instagram.com/matrixtutoring.id",
                 "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -297,29 +298,29 @@ const LesPrivateSMAKota = () => {
                 "areaServed": "ID",
                 "availableLanguage": ["Indonesian", "English"]
                  },
-                "keywords": "les privat SMA Kota ${nameCountry}, bimbel SMA Terbaik Kota ${nameCountry}, guru datang ke rumah SMA, les Matematika, les SMA online Kota ${nameCountry}, bimbingan belajar anak SMA"
+                "keywords": "les privat SMA Kota ${jsonEscape(nameCountry)}, bimbel SMA Terbaik Kota ${jsonEscape(nameCountry)}, guru datang ke rumah SMA, les Matematika, les SMA online Kota ${jsonEscape(nameCountry)}, bimbingan belajar anak SMA"
                 },
 
               {
                "@type": "WebPage",
-               "@id": "${canonicalUrl}#webpage",
-               "url": "${canonicalUrl}",
-               "name": "Les Privat SMA Kota ${nameCountry} | Matrix Tutoring",
+               "@id": "${jsonEscape(canonicalUrl)}#webpage",
+               "url": "${jsonEscape(canonicalUrl)}",
+               "name": "Les Privat SMA Kota ${jsonEscape(nameCountry)} | Matrix Tutoring",
                "inLanguage": "id-ID",
-               "description": "Matrix Tutoring menghadirkan Les Privat SMA terbaik di Kota ${nameCountry}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
+               "description": "Matrix Tutoring menghadirkan Les Privat SMA terbaik di Kota ${jsonEscape(nameCountry)}. Fokus pada peningkatan prestasi akademik, pemahaman materi, dan belajar menyenangkan.",
                "isPartOf": { "@id": "${baseUrl}" },
-               "about": { "@id": "${canonicalUrl}#organization" },
+               "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                "mainEntity": {
                "@type": "Service",
-               "name": "Les Privat SMA di Kota ${nameCountry}",
-               "provider": { "@id": "${canonicalUrl}#organization" },
+               "name": "Les Privat SMA di Kota ${jsonEscape(nameCountry)}",
+               "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
                "serviceType": "Les Privat SMA",
-               "areaServed": "Kota ${nameCountry}",
+               "areaServed": "Kota ${jsonEscape(nameCountry)}",
                "offers": {
                "@type": "Offer",
                "priceCurrency": "IDR",
                "availability": "https://schema.org/InStock",
-               "url": "${canonicalUrl}"
+               "url": "${jsonEscape(canonicalUrl)}"
                 }
               }
             },
@@ -327,19 +328,19 @@ const LesPrivateSMAKota = () => {
 
             {
              "@type": "FAQPage",
-             "@id": "${canonicalUrl}#faq",
+             "@id": "${jsonEscape(canonicalUrl)}#faq",
              "mainEntity": [
                {
                 "@type": "Question",
-                "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kota ${nameCountry}?",
+                "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kota ${jsonEscape(nameCountry)}?",
                 "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${nameCountry}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
+                "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${jsonEscape(nameCountry)}. Jadwal bisa disesuaikan dengan kebutuhan siswa."
                    }
                 },
               {
                 "@type": "Question",
-                "name": "Apakah tersedia les privat online untuk siswa SMA di Kota ${nameCountry}?",
+                "name": "Apakah tersedia les privat online untuk siswa SMA di Kota ${jsonEscape(nameCountry)}?",
                 "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Tentu. Matrix Tutoring menyediakan layanan les privat SMA secara online dengan guru profesional dan sistem belajar interaktif."

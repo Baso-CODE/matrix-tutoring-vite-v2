@@ -34,6 +34,7 @@ import ProgaramLesPrivatSMA from "./components/ProgaramLesPrivatSMA/ProgaramLesP
 import PTNSuccessStrategy from "./components/PTNSuccessStrategy/PTNSuccessStrategy";
 import SolusiLesPrivateSMA from "./components/SolusiLesPrivateSMA/SolusiLesPrivateSMA";
 import WhyMTXImportant from "./components/WhyMTXImportant/WhyMTXImportant";
+import { jsonEscape } from "../../helper/security/jsonLd";
 
 const items = [
   {
@@ -193,7 +194,7 @@ const LesPrivateSMA = () => {
               "@graph": [
                 {
                   "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
+                  "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
                   "itemListElement": [
                     {
                       "@type": "ListItem",
@@ -207,8 +208,8 @@ const LesPrivateSMA = () => {
                       "@type": "ListItem",
                       "position": "2",
                       "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                        "@id": "${jsonEscape(canonicalUrl)}",
+                        "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
                       }
                     }
                   ]

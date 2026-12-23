@@ -41,6 +41,7 @@ import ProgramLesPrivatTKA from "../components/ProgramLesPrivatTKA/ProgramLesPri
 import SistemBelajarTKA from "../components/SistemBelajarTKA/SistemBelajarTKA";
 import TKAFlow from "../components/TKAFlow/TKAFlow";
 import TKAPillarsShowcase from "../components/TKAPillarsShowcase/TKAPillarsShowcase";
+import { jsonEscape } from "../../../helper/security/jsonLd";
 
 const items = [
   {
@@ -242,7 +243,7 @@ const LesPrivateTKAKota = () => {
       "@graph": [
         {
           "@type": "BreadcrumbList",
-          "@id": "${canonicalUrl}#breadcrumb",
+          "@id": "${jsonEscape(canonicalUrl)}#breadcrumb",
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -264,8 +265,8 @@ const LesPrivateTKAKota = () => {
               "@type": "ListItem",
               "position": "3",
               "item": {
-                "@id": "${canonicalUrl}",
-                "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                "@id": "${jsonEscape(canonicalUrl)}",
+                "name": "${jsonEscape(pageTitle.replace(/<\/?[^>]+(>|$)/g, ""))}"
               }
             }
           ]
@@ -275,9 +276,9 @@ const LesPrivateTKAKota = () => {
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
           "name": "Matrix Tutoring",
-          "description": "Les Privat dan Bimbel TKA (Tes Kemampuan Akademik) terbaik di Kota ${nameCountry} untuk persiapan masuk PTN. Belajar bersama tutor berpengalaman dengan program intensif dan latihan soal untuk hasil maksimal.",
-          "url": "https://lesprivat.bimbelmatrix.com/bimbel-tka-tes-kemampuan-akademik/kota/${nameCountry}",
-          "areaServed": "${nameCountry}",
+          "description": "Les Privat dan Bimbel TKA (Tes Kemampuan Akademik) terbaik di Kota ${jsonEscape(nameCountry)} untuk persiapan masuk PTN. Belajar bersama tutor berpengalaman dengan program intensif dan latihan soal untuk hasil maksimal.",
+          "url": "https://lesprivat.bimbelmatrix.com/bimbel-tka-tes-kemampuan-akademik/kota/${jsonEscape(nameCountry)}",
+          "areaServed": "${jsonEscape(nameCountry)}",
           "sameAs": [
             "https://www.instagram.com/matrixtutoring.id",
             "https://www.tiktok.com/@lesprivatmatrix.com",
@@ -295,48 +296,48 @@ const LesPrivateTKAKota = () => {
             "areaServed": "ID",
             "availableLanguage": ["Indonesian", "English"]
           }
-          "keywords": "les privat TKA Kota ${nameCountry}, bimbel TKA Terbaik Kota ${nameCountry}, les persiapan UTBK Kota ${nameCountry}, guru datang ke rumah TKA, les TKA online Kota ${nameCountry}, bimbingan belajar masuk PTN"
+          "keywords": "les privat TKA Kota ${jsonEscape(nameCountry)}, bimbel TKA Terbaik Kota ${jsonEscape(nameCountry)}, les persiapan UTBK Kota ${jsonEscape(nameCountry)}, guru datang ke rumah TKA, les TKA online Kota ${jsonEscape(nameCountry)}, bimbingan belajar masuk PTN"
         },
           
         {
           "@type": "WebPage",
-          "@id": "${canonicalUrl}#webpage",
-          "url": "${canonicalUrl}",
-          "name": "Les Privat TKA Kota ${nameCountry} | Matrix Tutoring",
+          "@id": "${jsonEscape(canonicalUrl)}#webpage",
+          "url": "${jsonEscape(canonicalUrl)}",
+          "name": "Les Privat TKA Kota ${jsonEscape(nameCountry)} | Matrix Tutoring",
           "inLanguage": "id-ID",
-          "description": "Matrix Tutoring menghadirkan Les Privat TKA (Tes Kemampuan Akademik) terbaik di Kota ${nameCountry}. Fokus pada penguasaan materi TKA dan strategi mengerjakan soal untuk lolos UTBK/SNBT.",
+          "description": "Matrix Tutoring menghadirkan Les Privat TKA (Tes Kemampuan Akademik) terbaik di Kota ${jsonEscape(nameCountry)}. Fokus pada penguasaan materi TKA dan strategi mengerjakan soal untuk lolos UTBK/SNBT.",
           "isPartOf": { "@id": "${baseUrl}" },
-          "about": { "@id": "${canonicalUrl}#organization" },
+          "about": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
           "mainEntity": {
             "@type": "Service",
-            "name": "Les Privat TKA di Kota ${nameCountry}",
-            "provider": { "@id": "${canonicalUrl}#organization" },
+            "name": "Les Privat TKA di Kota ${jsonEscape(nameCountry)}",
+            "provider": { "@id": "${jsonEscape(canonicalUrl)}#organization" },
             "serviceType": "Les Privat TKA",
-            "areaServed": "Kota ${nameCountry}",
+            "areaServed": "Kota ${jsonEscape(nameCountry)}",
             "offers": {
               "@type": "Offer",
               "priceCurrency": "IDR",
               "availability": "https://schema.org/InStock",
-              "url": "${canonicalUrl}"
+              "url": "${jsonEscape(canonicalUrl)}"
             }
           }
         },
 
         {
           "@type": "FAQPage",
-          "@id": "${canonicalUrl}#faq",
+          "@id": "${jsonEscape(canonicalUrl)}#faq",
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kota ${nameCountry} untuk persiapan TKA?",
+              "name": "Apakah Matrix Tutoring menyediakan guru datang ke rumah di Kota ${jsonEscape(nameCountry)} untuk persiapan TKA?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${nameCountry} untuk fokus pada materi TKA. Jadwal bisa disesuaikan dengan kebutuhan persiapan UTBK/SNBT siswa."
+                "text": "Ya, Matrix Tutoring menyediakan guru privat yang dapat datang langsung ke rumah siswa di Kota ${jsonEscape(nameCountry)} untuk fokus pada materi TKA. Jadwal bisa disesuaikan dengan kebutuhan persiapan UTBK/SNBT siswa."
               }
             },
             {
               "@type": "Question",
-              "name": "Apakah tersedia les privat online untuk TKA di Kota ${nameCountry}?",
+              "name": "Apakah tersedia les privat online untuk TKA di Kota ${jsonEscape(nameCountry)}?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Tentu. Matrix Tutoring menyediakan layanan les privat TKA secara online dengan guru profesional dan sistem belajar interaktif, cocok untuk yang ingin fokus pada materi Tes Kemampuan Akademik."
